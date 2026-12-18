@@ -1,702 +1,1301 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seph Villarde: video editor, motion designer and AI automation builder</title>
-<meta name="description" content="Portfolio of John Joseph “Seph” Villarde, a Manila-based video editor, motion designer and AI automation builder. Remote, GMT+8, English and Tagalog.">
-<meta name="theme-color" content="#1a17e6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>John Joseph “Seph” Villarde: video editor, motion designer, AI automation</title>
+<meta name="description" content="Portfolio of John Joseph “Seph” Villarde, a Manila-based video editor, motion designer and AI automation builder working remotely. Reels, ads, long-form and course videos, plus the AI tools and automations built around the edit.">
 <meta property="og:title" content="John Joseph “Seph” Villarde: video editor, motion designer, AI automation">
 <meta property="og:description" content="Reels, ads, long-form and course videos, plus AI tools and automations. Manila, remote.">
+<meta property="og:image" content="https://johnvillarde324-cpu.github.io/portfolio/media/lwj-film.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://johnvillarde324-cpu.github.io/portfolio/">
-<meta property="og:image" content="https://johnvillarde324-cpu.github.io/portfolio/media/videoke-bg.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://johnvillarde324-cpu.github.io/portfolio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a17e6'/%3E%3Cpath d='M10 7l15 9-15 9z' fill='%23ff2f92' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script>document.documentElement.className='js'</script>
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Extra+Condensed:wght@600..800&family=Sofia+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* =========================================================
+   Tokens
+   ========================================================= */
 :root{
-  --tv:min(calc(100svh - 48px),max(540px,calc(100svh - 236px)),740px);
-  --screen:#1a17e6;      /* the blue a videoke machine shows before the song loads */
-  --paper:#ffc3dc;       /* songbook bond paper */
-  --ink:#0d0a4f;
-  --sung:#ff2f92;        /* lyrics already sung */
-  --white:#fff;
-  --plastic:#120507;     /* machine front panel */
-  --led:#ff3220;
-  --led-off:#3a0d0c;
-  --big:"Dela Gothic One","Arial Black",sans-serif;
-  --book:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
-  --text:"Sofia Sans",system-ui,sans-serif;
-  --pad:clamp(18px,3.4vw,52px);
-  --bar:132px;
+  --bg:#ffffff;
+  --ink:#111111;
+  --mut:#66666c;
+  --rule:rgba(17,17,17,.14);
+  --rule-2:rgba(17,17,17,.08);
+  --soft:#f2f2f3;
+  --acc:#1d3cff;
+  --chip:rgba(255,255,255,.94);
+  --pad:clamp(20px,3.2vw,56px);
+  --gut:clamp(14px,1.7vw,28px);
+  --nav:64px;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Serif","Iowan Old Style","Times New Roman",Georgia,serif;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --rh:clamp(320px,calc(100svh - 340px),640px);
+  color-scheme:light;
 }
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;background:var(--screen)}
-body{font:400 18px/1.45 var(--text);color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e0e10;
+    --ink:#ffffff;
+    --mut:#a0a0a8;
+    --rule:rgba(255,255,255,.17);
+    --rule-2:rgba(255,255,255,.09);
+    --soft:#18181c;
+    --acc:#5b74ff;
+    --chip:rgba(14,14,16,.88);
+    color-scheme:dark;
+  }
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+html.lb-open{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.55 var(--sans);letter-spacing:-.006em;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 img,video{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-ul,ol{list-style:none;padding:0}
-h1,h2,h3{font-weight:400;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
 p{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--sung);outline-offset:3px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--white);padding:12px 18px}
-.skip:focus{top:12px}
+h1,h2,h3{text-wrap:balance}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:var(--pad);top:10px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-weight:600;transform:translateY(-200%)}
+.skip:focus{transform:none}
 
-/* ---------- lyrics ---------- */
-.w{position:relative;display:inline-block;color:var(--white);-webkit-text-stroke:.115em var(--screen);paint-order:stroke fill;white-space:pre}
-.w::after{content:attr(data-t);position:absolute;inset:0;color:var(--sung);-webkit-text-stroke:.115em var(--white);paint-order:stroke fill;clip-path:inset(-.3em calc(100% + .25em) -.3em -.2em)}
-.sing .w::after{animation:wipe var(--d,.5s) linear var(--s,0s) both}
-@keyframes wipe{from{clip-path:inset(-.3em calc(100% + .25em) -.3em -.2em)}to{clip-path:inset(-.3em -.2em -.3em -.2em)}}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding-inline:var(--pad)}
+.lab,.n{font-size:12.5px;line-height:1.4;font-weight:500;color:var(--mut);letter-spacing:0;font-variant-numeric:tabular-nums}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.012em}
+.who,.stack{font-size:13.5px;line-height:1.45;color:var(--mut)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;line-height:1;padding:6px 11px 6px 9px;border:1px solid var(--rule);border-radius:999px;white-space:nowrap;justify-self:start;align-self:start}
+.tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
 
-/* ---------- 1. the screen ---------- */
-.screen{position:relative;height:100vh;height:100svh;min-height:600px;background:var(--screen);display:grid;grid-template-rows:1fr auto;overflow:hidden}
-.bg{position:absolute;inset:0 0 var(--bar);overflow:hidden}
-.bg video,.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad)}
-.top a,.top button{font:800 26px/1 var(--book);color:var(--white);text-decoration:none;padding:9px 0;-webkit-text-stroke:5px var(--screen);paint-order:stroke fill;min-height:44px}
-.top a:hover,.top button:hover{color:var(--paper)}
-.top nav{display:flex;gap:30px}
-.cards{position:absolute;inset:0 0 var(--bar);z-index:2}
-.card{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(26px,5.6vh,58px);font-family:var(--big);line-height:1.06;letter-spacing:-.025em;visibility:hidden;font-size:min(var(--vw),var(--vh))}
-.card.on{visibility:visible}
-.card .l{display:block;white-space:nowrap;position:relative}
-.card .l:first-child{z-index:1}
-.card:nth-child(1){--vw:15.4vw;--vh:34svh}
-.card:nth-child(2){--vw:17.6vw;--vh:34svh}
-.card:nth-child(3){--vw:17vw;--vh:34svh}
-.card:nth-child(4){--vw:16vw;--vh:34svh}
-.count{position:absolute;left:var(--pad);top:88px;z-index:3;display:flex;gap:12px}
-.count i{width:26px;height:26px;border-radius:50%;background:var(--white);border:4px solid var(--screen);opacity:0}
-.count.go i{animation:dot 1.2s steps(1) both}
-.count.go i:nth-child(1){--o:0s}.count.go i:nth-child(2){animation-duration:.9s}.count.go i:nth-child(3){animation-duration:.6s}
-@keyframes dot{0%{opacity:1}100%{opacity:0}}
-.bar{position:relative;z-index:3;grid-row:2;min-height:var(--bar);background:var(--screen);color:var(--white);display:grid;grid-template-columns:minmax(310px,.9fr) minmax(0,1.5fr) auto;gap:20px 44px;align-items:center;padding:18px 298px 18px var(--pad)}
-.bar h1{font:800 31px/1 var(--book)}
-.bar h1+p{font-size:16px;line-height:1.35;margin-top:7px}
-.bar .say{font-size:17px;line-height:1.42;max-width:60ch}
-.btns{display:flex;flex-direction:column;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 20px 4px;font:800 23px/1 var(--book);text-decoration:none;background:var(--paper);color:var(--ink);white-space:nowrap;transition:background .15s,color .15s}
-.btn:hover{background:var(--sung);color:var(--white)}
-.btn.alt{background:var(--white)}
-.btn.alt:hover{background:var(--sung)}
-.btn svg{width:.62em;height:.72em;fill:currentColor;margin:-.1em .4em 0 0}
+/* text link with wipe underline */
+.ul{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.ul::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform-origin:right}
+.ul:hover::after{animation:wipe .8s var(--ease)}
+.ul svg{width:11px;height:11px;flex:none;transition:transform .5s var(--ease)}
+.ul:hover svg{transform:translate(2px,-2px)}
+@keyframes wipe{0%{transform:scaleX(1);transform-origin:right}45%{transform:scaleX(0);transform-origin:right}46%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+.acc-link{color:var(--acc)}
 
-/* ---------- the book ---------- */
-.paper{position:relative;background:var(--paper);color:var(--ink)}
-.h{font:400 clamp(44px,7.1vw,112px)/.98 var(--big);letter-spacing:-.03em}
-.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:clamp(72px,9vw,132px) 0 clamp(80px,9vw,140px)}
-.spread>*{min-width:0}
-.pl{padding:0 calc(var(--pad) + 26px) 0 var(--pad)}
-.pr{padding:0 var(--pad) 0 calc(var(--pad) + 26px)}
-/* the plastic comb that binds every songbook */
-.comb{position:absolute;top:0;bottom:0;left:50%;width:66px;margin-left:-33px;background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='34'%3E%3Cg fill='%230d0a4f'%3E%3Crect x='3' y='8' width='11' height='18'/%3E%3Crect x='52' y='8' width='11' height='18'/%3E%3C/g%3E%3Crect x='8' y='11' width='50' height='12' rx='6' fill='%231a17e6'/%3E%3C/svg%3E") center top/66px 34px repeat-y}
-.lede{font-size:20px;line-height:1.42;max-width:46ch}
+/* =========================================================
+   Nav
+   ========================================================= */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav);background:var(--bg);transition:box-shadow .4s}
+.nav.scrolled{box-shadow:0 1px 0 var(--rule)}
+.nav .g12{height:100%;align-items:center}
+.brand{grid-column:1/4;display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;letter-spacing:-.025em;justify-self:start}
+.brand i{font-style:normal;color:var(--mut);font-weight:500;margin-left:8px;font-size:12.5px;letter-spacing:0}
+.nav-links{grid-column:4/11;display:flex;gap:clamp(2px,1vw,16px);margin-left:-10px}
+.nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:10px;font-size:14px;color:var(--mut);transition:color .3s;position:relative}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a[aria-current="true"]{color:var(--acc)}
+.nav-links a[aria-current="true"]::before{content:"";position:absolute;left:1px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--acc)}
+.nav-cta{grid-column:11/13;justify-self:end;font-size:14px}
 
-/* video work */
-.work .h{font-size:clamp(44px,6.25vw,104px);white-space:nowrap}
-.work .spread{padding-top:clamp(64px,5.6vw,92px)}
-.stage{position:sticky;top:24px;height:var(--tv);background:var(--screen);color:var(--white);overflow:hidden;margin-top:clamp(24px,2.6vw,40px)}
-.stage .pic{position:absolute;overflow:hidden;background:#000}
-.stage[data-o=v] .pic{right:0;top:0;bottom:0;aspect-ratio:9/16}
-.stage[data-o=h] .pic{left:0;right:0;top:0;aspect-ratio:16/9}
-.stage .pic img,.stage .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage .pic video{opacity:0}
-.stage .pic video.live{opacity:1}
-.stage .cap{position:absolute;left:0;bottom:0;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.stage[data-o=v] .cap{right:calc(var(--tv)*.5625)}
-.stage[data-o=h] .cap{right:0}
-.stage .num{font:400 60px/.9 var(--big);letter-spacing:-.03em}
-.stage[data-o=h] .num{font-size:92px}
-.stage .ds{font-size:17px;line-height:1.38;max-width:40ch}
-.stage[data-o=h] .ds{font-size:20px}
-.stage .btn{margin-top:4px}
-.stage[data-o=v] .btn .x{display:none}
-.stage[data-o=v] .ds{font-size:16px}
-.list h3{font:700 19px/1.2 var(--text);padding:0 12px 10px}
-.list ol+h3{margin-top:34px}
-.song{border-top:2px solid var(--ink)}
-.list ol{border-bottom:2px solid var(--ink)}
-.song a{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,auto) 42px;column-gap:14px;align-items:baseline;padding:10px 12px 9px;text-decoration:none;min-height:62px}
-.song .no{font:800 31px/1 var(--book);font-variant-numeric:tabular-nums}
-.song .ti{grid-column:2;position:relative;justify-self:start;font:800 31px/1 var(--book)}
-.song .ti::after{content:attr(data-t);position:absolute;inset:0;color:var(--sung);clip-path:inset(-.1em calc(100% - var(--p,0)*100%) -.1em 0);display:none}
-.song .ar{grid-column:2/5;grid-row:2;font-size:15.5px;line-height:1.3;margin-top:3px}
-.song .hw{font-size:15.5px;line-height:1.2;text-align:right}
-.song .tm{font-size:15.5px;font-variant-numeric:tabular-nums;text-align:right}
-.song .ds{padding:0 12px 14px 80px;font-size:16px;line-height:1.4;max-width:60ch}
-.js .list .song .ds{display:none}
-.song.on{background:var(--screen);color:var(--white)}
-.song.on .ti::after{display:block;color:var(--paper)}
-.song.on .ti{color:rgba(255,255,255,.62)}
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero{padding-top:calc(var(--nav) + clamp(16px,3vh,44px));padding-bottom:clamp(20px,3vh,48px)}
+.meta{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);border-top:1px solid var(--ink);padding-top:12px}
+.meta > div{grid-column:span 3;font-size:14.5px;line-height:1.4;font-weight:500;letter-spacing:-.012em;padding-right:12px}
+.meta .lab{display:block;margin-bottom:4px}
+.hero-title{grid-column:1/9;grid-row:2;margin-top:clamp(32px,6vh,96px);font-weight:600;font-size:clamp(44px,7.9vw,150px);line-height:.9;letter-spacing:-.052em}
+.hero-title .ln{display:block}
+.hero-title .ln--in{padding-left:calc((100% - 7 * var(--gut)) / 8 * 3 + 3 * var(--gut))}
+.w{display:inline-block;overflow:hidden;vertical-align:baseline;padding:.1em .05em .17em;margin:-.1em -.05em -.17em}
+.wi{display:inline-block;will-change:transform}
+.w.it{font-size:1.1em;line-height:.82;letter-spacing:-.025em;padding-right:.09em;margin-right:-.09em}
+.js .hero-title .wi{animation:rise 1.25s var(--ease) backwards;animation-delay:calc(var(--i) * 65ms + 120ms)}
+@keyframes rise{from{transform:translateY(130%)}}
+.js .hero-fade{animation:fadeup 1.2s var(--ease) backwards;animation-delay:var(--d,.7s)}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}}
 
-/* ---------- score ---------- */
-.score{background:var(--plastic);color:var(--white);padding:clamp(64px,8vw,120px) var(--pad)}
-.score h2{font:400 clamp(26px,3vw,44px)/1.05 var(--big);letter-spacing:-.02em;margin-bottom:clamp(36px,5vw,72px)}
-.score ul{display:flex;justify-content:space-between;gap:48px 32px;flex-wrap:wrap}
-.score li{flex:0 1 auto}
-.led{display:flex;height:clamp(96px,11.9vw,200px);color:var(--led);font:400 clamp(90px,11vw,180px)/1 var(--big)}
-.led svg{height:100%;width:auto;overflow:visible}
-.led i{width:.06em}
-.off{fill:var(--led-off)}.lit{fill:var(--led)}
-.score p:last-child{margin-top:20px;font-size:18px;line-height:1.35;max-width:25ch}
+.hero-intro{grid-column:9/13;grid-row:2;align-self:end;font-size:clamp(15px,1.08vw,18px);line-height:1.5;letter-spacing:-.012em;padding-bottom:.35em}
+.hero-foot{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin-top:clamp(18px,3.5vh,48px);align-items:end}
+.hero-time{grid-column:1/5}
+.hero-time b{display:block;font-weight:500;color:var(--ink);font-size:14.5px;letter-spacing:-.01em}
+.hero-cta{grid-column:9/13;display:flex;flex-wrap:wrap;gap:0 28px}
 
-/* ---------- tools ---------- */
-.shot{display:block;position:relative;overflow:hidden;background:var(--ink)}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-.panels{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:clamp(32px,4vw,60px)}
-.panels .shot{aspect-ratio:.56}
-.item .no{font:400 26px/1 var(--big);letter-spacing:-.02em;color:var(--screen)}
-.item h3{font:800 clamp(34px,2.9vw,44px)/.98 var(--book);margin:6px 0 10px}
-.item .tech{font-size:15.5px;line-height:1.4;margin-top:10px;opacity:.82}
-.panels .item h3{margin-top:8px}
-.panels .shot{margin-bottom:18px}
-.tools .pr .lede{margin-bottom:clamp(32px,4vw,60px)}
-.tools .pr li{border-top:2px solid var(--ink);padding:18px 0 30px;display:grid;grid-template-columns:92px 1fr}
-.tools .pr li .no{padding-top:11px}
-.tools .pr li p{max-width:54ch}
+/* =========================================================
+   Film strip (signature)
+   ========================================================= */
+.strip{position:relative;min-height:min(calc(100svh - var(--nav)),1000px);display:flex;align-items:center;padding:12px 0 20px;background:var(--bg)}
+.strip > .g12{width:100%;align-items:stretch}
+.strip-head{grid-column:1/4;display:flex;flex-direction:column;gap:16px;padding:34px 12px 34px 0}
+.strip-head h2,.sec-head h2{font-size:clamp(32px,3.15vw,54px);font-weight:600;letter-spacing:-.042em;line-height:.98}
+.sec-head h2 .it,.strip-head h2 .it{font-size:1.08em;letter-spacing:-.02em}
+.lede{font-size:14.5px;line-height:1.55;color:var(--mut);max-width:36ch}
+.hint{font-size:14px;font-weight:500;letter-spacing:-.01em}
+.strip-progress{margin-top:auto;display:flex;align-items:center;gap:14px}
+.strip-count{font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.strip-count b{color:var(--ink);font-weight:500}
+.strip-bar{flex:1;height:1px;background:var(--rule);position:relative;overflow:hidden;max-width:180px}
+.strip-bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.strip-nav{display:flex;gap:8px}
+.strip-nav[hidden]{display:none}
+.strip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:none;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,background-color .3s}
+.strip-nav button:hover{border-color:var(--ink)}
+.strip-nav svg{width:14px;height:14px}
+.strip.is-pinned .strip-nav{display:none}
 
-.hit-me{animation:found 1.5s ease-out}
-@keyframes found{0%,45%{box-shadow:0 0 0 14px var(--white);background:var(--white);color:var(--ink)}100%{box-shadow:0 0 0 14px transparent;background:transparent}}
+.strip-gate{grid-column:4/-1;margin-right:calc(-1 * var(--pad));overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;padding-block:34px}
+.strip.is-pinned .strip-gate{overflow:hidden;scroll-snap-type:none}
+.strip-track{display:flex;gap:var(--gut);width:max-content;padding-right:var(--pad);will-change:transform}
+.reel{flex:none;width:calc(var(--rh) * 9 / 16);scroll-snap-align:start}
+.js .reel-in{animation:fadeup 1.3s var(--ease) backwards;animation-delay:calc(var(--i) * 90ms + .55s)}
+.reel-frame{display:block;position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--soft);isolation:isolate;transform:translateZ(0);transition:transform .7s var(--ease)}
+.reel-frame::after,.hw-clip::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--rule-2);pointer-events:none;z-index:2}
+.reel-frame:hover{transform:scale(.985)}
+.reel-media{position:absolute;inset:0}
+.reel-media video{width:100%;height:100%;object-fit:cover}
+.reel-cap{display:grid;grid-template-columns:30px 1fr;padding-top:14px;padding-right:6px}
+.reel-cap .n{grid-row:1/5;padding-top:2px}
+.reel-cap h3{font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.reel-cap .who{font-size:13px;margin:2px 0 9px}
+.lb-ready .reel-cap .desc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.reel-cap .desc{font-size:13.5px;line-height:1.45;margin-bottom:10px}
 
-/* ---------- web ---------- */
-.web{background:var(--screen);color:var(--white);padding:clamp(72px,9vw,132px) var(--pad) clamp(80px,9vw,140px)}
-.web .item .no{color:var(--paper)}
-.web .lede{margin-top:26px}
-.web .h .w{-webkit-text-stroke-width:0}
-.web .h .w::after{-webkit-text-stroke-width:.09em}
-.app{display:grid;gap:26px clamp(28px,4vw,64px);margin-top:clamp(44px,4.8vw,84px);align-items:end}
-.app.a{grid-template-columns:1.72fr 1fr}
-.app.a .two{position:relative;padding:0 0 13% 0}
-.app.a .two .shot+.shot{position:absolute;right:-9%;bottom:0;width:56%}
-.app.a .item{padding-left:9%}
-.app.b{grid-template-columns:1.05fr 1fr 1fr}
-.app.b .shot{aspect-ratio:1/1.08}
-.app p{max-width:46ch}
-
-/* ---------- design ---------- */
-.wall{padding:clamp(72px,9vw,132px) var(--pad)}
-.wall .lede{margin:22px 0 clamp(34px,4.5vw,66px)}
-.row{display:flex;gap:18px;margin-bottom:26px}
-.row figure{flex:var(--r) 1 0;min-width:0}
-.row .shot{aspect-ratio:var(--r)}
-.shot img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-a.shot:hover img{transform:scale(1.03)}
-figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding-top:9px;line-height:1.15}
-figcaption b{font:800 24px/1.05 var(--book)}
-figcaption span{grid-column:2;font-size:15.5px}
-
-/* ---------- skills ---------- */
-.skills{scroll-margin-top:64px;padding:0 var(--pad) clamp(80px,9vw,140px)}
-.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 34px;margin-top:clamp(34px,4.5vw,66px)}
-.cols h3{font:700 19px/1.2 var(--text);padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.cols li{font:700 27px/1 var(--book);padding:8px 0 5px}
-.vows{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:clamp(44px,5vw,76px)}
-.vows h3{font:700 20px/1.2 var(--text);margin-bottom:6px}
-.vows p{max-width:40ch}
-
-/* ---------- contact ---------- */
-br.m{display:none}
-.end{background:var(--screen);color:var(--white);padding:clamp(64px,5.6vw,100px) var(--pad) 34px;min-height:100svh;display:flex;flex-direction:column}
-.end h2{font:400 clamp(52px,min(11.2vw,18svh),210px)/1.02 var(--big);letter-spacing:-.03em}
-.end h2 .w{-webkit-text-stroke-width:0}
-.end h2 .w::after{-webkit-text-stroke-width:.09em}
-.end .go{margin-top:auto;padding-top:56px;display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end}
-.end .go p{font-size:20px;max-width:46ch}
-.mail{display:inline-block;font:800 clamp(38px,5.4vw,84px)/1 var(--book);text-decoration-thickness:4px;text-underline-offset:.13em;margin-top:18px}
-.mail:hover{color:var(--paper)}
-.end .btns{flex-direction:row;flex-wrap:wrap}
-.foot{display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;margin-top:44px;padding-right:250px;font-size:16px}
-
-/* ---------- the remote ---------- */
-.remote{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--plastic);color:var(--white);width:258px;display:none}
-.js .remote{display:block}
-.face{display:flex;align-items:center;gap:14px;padding:14px 16px;width:100%;text-align:left;min-height:76px}
-.face .disp{display:flex;height:48px;flex:none}
-.face .disp svg{height:48px;width:auto}
-.face .disp i{display:none}
-.face b{font:800 21px/1.02 var(--book)}
-.face:hover b{color:var(--paper)}
-.face svg.k{width:22px;height:26px;fill:var(--paper);margin-left:auto;flex:none}
-.remote.slim:not(.open){width:auto}.remote.slim:not(.open) b:not(.err){display:none}
-.pad{display:none;padding:0 16px 16px}
-.remote.open{width:300px}
-.remote.open .pad{display:block}
-.msg{font-size:15.5px;line-height:1.3;min-height:42px;padding-bottom:8px}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.keys button{height:50px;background:var(--paper);color:var(--ink);font:400 21px/1 var(--big)}
-.keys button.f{font:800 21px/1 var(--book);background:var(--white)}
-.keys button.p{background:var(--sung);color:var(--white)}
-.keys button:hover{filter:brightness(1.08)}
-.keys button:active,.keys button.hit{transform:translateY(2px);background:var(--white);color:var(--ink)}
-.dir{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
-.dir a{display:flex;gap:9px;align-items:center;min-height:36px;text-decoration:none;font:800 20px/1 var(--book)}
-.dir a span:first-child{color:#ff8a7e;font-variant-numeric:tabular-nums}
-.dir a:hover{color:var(--paper)}
-.seg{overflow:visible}
-
-/* ---------- player ---------- */
-.lb{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--screen);color:var(--white);overflow:hidden}
-.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:tube .26s cubic-bezier(.2,.8,.2,1)}
-@keyframes tube{from{clip-path:inset(49.6% 0)}to{clip-path:inset(0)}}
-.lb::backdrop{background:var(--plastic)}
-.lbs{display:grid;place-items:center;min-height:0;padding:18px 18px 0}
-.lbs video,.lbs img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;background:#000}
-.lbs video{height:100%;width:auto}
-.lbs video.hz{width:min(100%,calc((100dvh - 150px)*1.7778));height:auto}
-.lbb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:16px var(--pad) 18px}
-.lbb .disp{display:flex;height:60px;background:var(--plastic);padding:9px 14px}
-.lbb .disp svg{height:42px;width:auto}
-.lbt{position:relative;display:inline-block;font:800 clamp(30px,3.4vw,50px)/1 var(--book)}
-.lbt::after{content:attr(data-t);position:absolute;inset:0;color:var(--paper);clip-path:inset(-.1em calc(100% - var(--p,0)*100%) -.1em 0)}
-.lbb.run .lbt{color:rgba(255,255,255,.62)}
-.lbm{font-size:16px;line-height:1.3;margin-top:2px}
-.lbn{display:flex;gap:8px}
-
-@media (max-width:1180px){
-  .bar{grid-template-columns:1fr 1.5fr;padding-right:var(--pad)}
-  .bar .btns{flex-direction:row;grid-column:1/3;padding-right:280px}
-  :root{--bar:196px}
-  .stage[data-o=v] .num{font-size:40px}
-  .stage[data-o=v] .ds{display:none}
-  .stage[data-o=v] .cap{padding:16px}
-  .song .hw{display:none}
-  .song a{grid-template-columns:54px minmax(0,1fr) 42px}
-  .song .ar{grid-column:2/4}
+/* play chip: tap / keyboard equivalent of the cursor label */
+.chip{position:absolute;left:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px 0 11px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:12.5px;font-weight:600;letter-spacing:-.005em}
+.chip svg{width:8px;height:10px}
+@media (hover:hover) and (pointer:fine){
+  .chip{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
+  html:not(.has-cursor) [data-play]:hover .chip,[data-play]:focus-visible .chip{opacity:1;transform:none}
 }
-@media (max-width:820px){
-  :root{--bar:auto}
-  body{font-size:17px}
-  .screen{height:auto;min-height:0;display:block}
-  .bg,.cards{position:absolute;inset:0 0 auto;height:60svh}
-  .bg{position:relative;inset:auto}
-  .card{bottom:22px}
-  .card:nth-child(1){--vw:15vw}.card:nth-child(2){--vw:17.2vw}.card:nth-child(3){--vw:16.6vw}.card:nth-child(4){--vw:15.6vw}
-  .card .l{line-height:1.06}
-  .top{padding-top:10px}
-  .top a,.top button{font-size:24px}
-  .top nav{gap:18px}
-  .top .x{display:none}
-  .count{top:70px}
-  .bar{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:20px var(--pad) 34px}
-  .bar h1{font-size:33px}
-  .bar .btns{order:1;margin-top:16px;padding:0}
-  .bar .btns .btn{flex:1}
-  .bar .say{order:2;margin-top:20px}
-  .h{font-size:clamp(42px,12.6vw,84px)}
-  .comb{display:none}
-  .spread{display:block;padding:64px 0 72px}
-  .pl,.pr{padding:0 var(--pad)}
-  .lede{font-size:18px}
-  /* phones: the TV sticks to the top and the list scrolls under it */
-  .work .spread{display:flex;flex-direction:column}
-  .work .pl,.work .pr{display:contents}
-  .work .h,.work .lede{padding:0 var(--pad)}
-  .work .h{order:1}.work .lede{order:2;margin-top:18px}
-  .work .stage{order:3;top:0;z-index:5;height:54svh;margin-top:26px}
-  .work .list{order:4;padding:26px 0 0}
-  .stage[data-o=v] .cap{right:calc(54svh*.5625);padding:14px}
-  .stage[data-o=h] .cap{padding:14px var(--pad)}
-  .stage .num,.stage[data-o=v] .num{font-size:min(10.5vw,44px)}
-  .stage[data-o=h] .num{font-size:84px}
-  .stage .ds{display:none}
-  .stage .btn{padding:6px 14px 4px}
-  .stage[data-o=v] .btn .x{display:none}
-  .list h3{padding:0 var(--pad) 10px}
-  .song a{padding:13px var(--pad) 4px;grid-template-columns:46px minmax(0,1fr) 42px;min-height:0}
-  .song .no,.song .ti{font-size:32px}
-  .js .list .song .ds,.song .ds{display:block;padding:0 var(--pad) 16px calc(var(--pad) + 60px)}
-  .song .ds::after{content:attr(data-hw);display:block;font-weight:700;margin-top:4px}
-  .score ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 20px}
-  .led{height:18.4vw;font-size:17vw}
-  .score p:last-child{font-size:16.5px;margin-top:14px}
-  .panels{display:block}
-  .panels .item+.item{margin-top:44px}
-  .panels .shot{aspect-ratio:1/1.02;margin-bottom:16px}
-  .tools .pr{margin-top:54px}
-  .tools .pr li{display:block}
-  .tools .pr li .no{padding:0}
-  .app.a,.app.b{display:block}
-  .app.a .item,.app.b .item{padding:24px 0 0}
-  .app.b .item+.item{margin-top:44px}
-  .app.a .two .shot+.shot{right:0}
-  .row{flex-wrap:wrap;gap:22px 14px;margin-bottom:22px}
-  .row figure{flex:1 1 calc(50% - 7px);max-width:calc(50% - 7px)}
-  .row.wide figure{flex:1 1 100%;max-width:100%}
-  figcaption{display:block}figcaption b{display:block}
-  .cols{grid-template-columns:1fr 1fr;gap:36px 20px}
-  .cols li{font-size:25px}
-  .vows{grid-template-columns:1fr;gap:24px}
-  .end{min-height:92svh}
-  br.m{display:inline}
-  .end h2{font-size:15.2vw}
-  .end .go{grid-template-columns:1fr}
-  .mail{font-size:min(10.2vw,60px);text-decoration-thickness:3px}
-  .foot{padding:0 0 84px;display:block}.foot span{display:block}
-  .remote{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}
-  .face{padding:10px 12px;min-height:62px;gap:12px}
-  .remote:not(.open){width:auto}.remote:not(.open) b:not(.err){display:none}
-  .face .disp,.face .disp svg{height:40px}
-  .remote.open{left:12px;width:auto}
-  .lbs{padding:0}
-  .lbb{grid-template-columns:auto minmax(0,1fr);padding:12px var(--pad) calc(16px + env(safe-area-inset-bottom))}
-  .lbb .disp{height:50px;padding:8px 11px}.lbb .disp svg{height:34px}
-  .lbn{grid-column:1/3}.lbn .btn{flex:1;padding:6px 8px 4px}
-  .lbs video.hz{width:100%}
+
+/* =========================================================
+   Figures
+   ========================================================= */
+.figs{padding-block:clamp(72px,10vw,170px) clamp(24px,4vw,64px)}
+.figs-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.fig{grid-column:span 3;padding:14px 0 30px;position:relative}
+.fig + .fig{border-left:1px solid var(--rule);padding-left:18px;margin-left:calc(var(--gut) / -2 - .5px)}
+.fig b{display:block;overflow:hidden;font-weight:600;font-size:clamp(64px,8.2vw,158px);line-height:.92;letter-spacing:-.06em;margin:clamp(26px,4vw,64px) 0 16px;padding-bottom:.04em}
+.fig b span{display:inline-block}
+.fig b.acc{color:var(--acc)}
+.fig p{font-size:14.5px;line-height:1.45;color:var(--mut);max-width:24ch}
+
+/* =========================================================
+   Sections + sticky heads
+   ========================================================= */
+.sec{padding-block:clamp(88px,11vw,190px) 0}
+.sec > .g12{align-items:start}
+.sec-head{grid-column:1/4;position:sticky;top:calc(var(--nav) + 28px);padding-right:16px;display:flex;flex-direction:column;gap:16px}
+.sec-body{grid-column:4/-1}
+.sub9{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gut)}
+
+/* =========================================================
+   Horizontal work
+   ========================================================= */
+.hw-grid{row-gap:clamp(72px,9vw,160px);align-items:start}
+.hw--feature{grid-column:1/-1}
+.hw--w{grid-column:span 6}
+.hw--n{grid-column:span 3}
+.hw--end{align-self:end}
+.hw--l{grid-column:1/4;margin-top:clamp(48px,9vw,170px)}
+.hw--r{grid-column:4/10}
+.hw--push{grid-column:7/10}
+.hw-media{display:block;position:relative}
+.hw-clip{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--soft);isolation:isolate}
+.hw-clip img,.hw-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hw-clip img{transition:transform 1.1s var(--ease)}
+.hw-media:hover .hw-clip img{transform:scale(1.025)}
+.hw-clip video{opacity:0;transition:opacity .6s}
+.hw-clip video.on{opacity:1}
+.hw-cap{display:grid;grid-template-columns:40px 1fr;padding-top:16px;row-gap:0}
+.hw-cap .n{grid-row:1/6;padding-top:5px}
+.hw-cap h3{font-size:clamp(20px,1.6vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.12}
+.hw-cap .who{margin:4px 0 12px}
+.hw-cap .desc{font-size:15px;line-height:1.5;max-width:50ch;margin-bottom:14px}
+.hw--feature .hw-cap{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);padding-top:20px}
+.hw--feature .hw-cap .n{grid-row:auto}
+.hw--feature .hw-cap h3{font-size:clamp(26px,2.5vw,42px);letter-spacing:-.04em;line-height:1.02}
+.hw--feature .hw-dd{padding-top:4px}
+
+/* =========================================================
+   AI tools (editorial list)
+   ========================================================= */
+.tools{border-top:1px solid var(--ink)}
+.tool{border-bottom:1px solid var(--rule)}
+.tool-h{font:inherit}
+.tool-toggle{appearance:none;-webkit-appearance:none;background:none;border:0;padding:clamp(20px,2.2vw,30px) 0 8px;margin:0;width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) 44px;align-items:baseline;min-height:44px}
+.tool-toggle .n{transition:color .3s}
+.tool-toggle .t{display:block;font-size:clamp(26px,3.25vw,56px);font-weight:600;letter-spacing:-.045em;line-height:1.02;transition:transform .7s var(--ease)}
+.tool-toggle:hover .t{transform:translateX(12px)}
+.tool-toggle:hover .n,.tool.open .tool-toggle .n{color:var(--acc)}
+.pm{position:relative;width:18px;height:18px;justify-self:end;align-self:center}
+.pm::before,.pm::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .6s var(--ease)}
+.pm::after{transform:rotate(90deg)}
+.tool.open .pm::after{transform:rotate(0)}
+.tools:not(.is-collapsible) .pm{display:none}
+.tool-stack{padding:0 0 clamp(20px,2vw,28px) 56px}
+.tool-body{padding:0 0 clamp(36px,4vw,56px) 56px}
+.tools.is-collapsible .tool:not(.open) .tool-body{display:none}
+.tool-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,4vw,72px);align-items:start}
+.tool-inner p{font-size:clamp(16px,1.2vw,18.5px);line-height:1.55;letter-spacing:-.012em;max-width:44ch}
+.tool-inner img{height:clamp(320px,36vw,540px);width:auto;max-width:100%;border-radius:10px;outline:1px solid var(--rule-2);outline-offset:-1px;background:var(--soft)}
+
+/* =========================================================
+   Web spread
+   ========================================================= */
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--gut) * 3);position:relative;align-items:start}
+.spread::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--rule)}
+.page-fig{position:relative}
+.page-fig img{border-radius:6px;outline:1px solid var(--rule-2);outline-offset:-1px;background:var(--soft);height:auto}
+.page-fig .s1{width:100%}
+.page-fig .s2{width:62%;margin:-21% 0 0 auto;position:relative;box-shadow:0 0 0 7px var(--bg)}
+.page-fig figcaption{margin-top:12px}
+.page--b .page-fig img{width:74%}
+.page-cap{display:grid;grid-template-columns:40px 1fr;margin-top:clamp(24px,2.6vw,36px)}
+.page-cap .n,.also .n{grid-row:1/4;padding-top:6px}
+.page-cap h3,.also h3{font-size:clamp(21px,1.7vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.page-cap p:not(.stack),.also p:not(.stack){font-size:15px;line-height:1.55;max-width:50ch;margin-bottom:12px}
+.also{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);border-top:1px solid var(--rule);margin-top:clamp(56px,6vw,96px);padding-top:22px}
+.also .n{grid-row:auto}
+
+/* =========================================================
+   Design mosaic
+   ========================================================= */
+.mosaic{row-gap:clamp(44px,5.5vw,96px);align-items:start}
+.mosaic figure{position:relative}
+.mosaic img{width:100%;height:auto;border-radius:4px;outline:1px solid var(--rule-2);outline-offset:-1px;background:var(--soft)}
+.mosaic figcaption{display:flex;gap:12px;padding-top:11px;font-size:13px;line-height:1.4;color:var(--mut)}
+.mosaic figcaption b{font-weight:500;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.m1{grid-column:1/7}
+.m2{grid-column:7/10;align-self:end}
+.m3{grid-column:1/4}
+.m4{grid-column:4/7;margin-top:clamp(40px,7vw,130px)}
+.m5{grid-column:7/10}
+.m6{grid-column:1/6}
+.m7{grid-column:6/10;align-self:end}
+.m-quote{grid-column:1/4;align-self:center;padding-right:12px}
+.m-quote p{font-family:var(--serif);font-style:italic;font-size:clamp(28px,2.6vw,44px);line-height:1.05;letter-spacing:-.015em}
+.m-quote span{display:block;margin-top:14px}
+.m8{grid-column:4/10}
+
+/* =========================================================
+   Skills
+   ========================================================= */
+.skills{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.skill-col{padding-top:14px}
+.skill-col h3{font-size:12.5px;font-weight:500;color:var(--mut);margin-bottom:18px;letter-spacing:0}
+.skill-col li{font-size:clamp(16.5px,1.3vw,21px);letter-spacing:-.025em;line-height:1.25;padding:8px 0;border-bottom:1px solid var(--rule-2)}
+.how{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(64px,8vw,130px)}
+.how > div{border-top:1px solid var(--rule);padding-top:14px}
+.how h3{font-size:clamp(22px,1.9vw,30px);font-weight:600;letter-spacing:-.035em;line-height:1.08;margin:clamp(22px,2.4vw,40px) 0 12px}
+.how p{font-size:15px;color:var(--mut);max-width:36ch}
+
+/* =========================================================
+   Contact + footer
+   ========================================================= */
+.contact{padding-block:clamp(110px,15vw,240px) clamp(56px,7vw,110px)}
+.contact-kicker{grid-column:1/-1;margin-bottom:clamp(20px,3vw,40px)}
+.contact-title{grid-column:1/-1;font-weight:600;font-size:clamp(44px,8.4vw,158px);line-height:.9;letter-spacing:-.052em}
+.contact-title .ln{display:block}
+.contact-mail{grid-column:1/-1;justify-self:start;margin-top:clamp(28px,4vw,64px);font-family:var(--serif);font-style:italic;font-size:clamp(36px,6.9vw,132px);line-height:1.04;letter-spacing:-.02em;color:var(--acc);overflow-wrap:anywhere;position:relative;padding:.1em 0 .1em;min-height:44px}
+.contact-mail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform-origin:right}
+.contact-mail:hover::after{animation:wipe .9s var(--ease)}
+.contact-foot{grid-column:7/13;margin-top:clamp(40px,5vw,80px)}
+.contact-foot p{font-size:clamp(16px,1.2vw,19px);line-height:1.5;letter-spacing:-.012em;max-width:44ch}
+.contact-links{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:16px}
+.contact-loc{grid-column:1/6;grid-row:4;align-self:end;margin-top:clamp(40px,5vw,80px);padding-bottom:12px}
+.foot{border-top:1px solid var(--rule);padding-block:14px 18px}
+.foot .g12{align-items:center}
+.foot p{grid-column:1/9;font-size:13px;color:var(--mut)}
+.foot a{grid-column:9/13;justify-self:end;font-size:13px}
+
+/* =========================================================
+   Lightbox
+   ========================================================= */
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
+.lb::backdrop{background:var(--bg)}
+.lb-inner{min-height:100%;display:grid;place-items:center;padding:76px var(--pad) 40px}
+.lb-close{position:fixed;top:10px;right:var(--pad);z-index:2;min-height:44px;min-width:44px;padding:0 2px;display:inline-flex;align-items:center;gap:10px;background:none;border:0;font:500 14px var(--sans);cursor:pointer}
+.lb-close svg{width:14px;height:14px;transition:transform .6s var(--ease)}
+.lb-close:hover svg{transform:rotate(90deg)}
+.lb-fig{display:grid;grid-template-columns:auto;gap:22px 48px;align-items:end;max-width:100%}
+.lb-frame{border-radius:12px;overflow:hidden;background:#000;justify-self:start}
+.lb video{display:block;width:min(1280px,calc(100vw - 2 * var(--pad)),calc((100svh - 250px) * 16 / 9));aspect-ratio:16/9;background:#000}
+.lb.is-v .lb-fig{grid-template-columns:auto minmax(220px,320px)}
+.lb.is-v .lb-frame{border-radius:20px}
+.lb.is-v video{width:min(calc(100vw - 2 * var(--pad)),calc((100svh - 130px) * 9 / 16));aspect-ratio:9/16}
+.lb-cap{display:grid;grid-template-columns:40px 1fr;max-width:820px}
+.lb:not(.is-v) .lb-cap{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut)}
+.lb-cap .n{padding-top:6px}
+.lb.is-v .lb-cap .n{grid-row:1/5}
+.lb-title{font-size:clamp(22px,2vw,32px);font-weight:600;letter-spacing:-.035em;line-height:1.08}
+.lb-who{margin-top:4px}
+.lb-desc{font-size:15px;line-height:1.5;margin:12px 0 14px;max-width:46ch}
+.lb:not(.is-v) .lb-desc{margin-top:4px}
+.lb-tag:empty{display:none}
+.lb[open] .lb-fig{animation:fadeup .7s var(--ease) backwards}
+
+/* =========================================================
+   Cursor label (desktop, fine pointer only)
+   ========================================================= */
+.cursor{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:none}
+.has-cursor .cursor{display:block}
+.cursor span{display:grid;place-items:center;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;font-weight:600;letter-spacing:-.01em;transform:scale(0);transition:transform .55s var(--ease)}
+.cursor.on span{transform:scale(1)}
+.has-cursor [data-play]{cursor:none}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width:1180px) and (min-width:960px){
+  .meta > div{font-size:13.5px}
+  .hero-title{grid-column:1/-1}
+  .hero-title .ln--in{padding-left:calc((100% - 11 * var(--gut)) / 12 * 3 + 3 * var(--gut))}
+  .hero-intro{grid-row:3;grid-column:7/13;margin-top:28px}
+  .hero-foot{grid-row:4}
+  .hero-cta{grid-column:7/13}
+  .hw--n .hw-cap .desc{font-size:14px}
 }
+@media (max-width:959px){
+  :root{--nav:58px}
+  .nav-links{display:none}
+  .brand{grid-column:1/9}
+  .nav-cta{grid-column:9/13}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  .meta > div{grid-column:auto;font-size:14px}
+  .hero-title{margin-top:clamp(40px,8vh,80px);font-size:clamp(44px,12.6vw,96px);letter-spacing:-.05em}
+  .hero-title .ln--in{padding-left:0}
+  .hero-title{grid-column:1/-1}
+  .hero-intro{grid-column:1/-1;grid-row:3;max-width:40ch;margin-top:28px;font-size:16px}
+  .hero-foot{grid-row:4;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:22px;margin-top:10px}
+
+  .strip{min-height:0;display:block;padding:clamp(40px,9vw,72px) 0 0}
+  .strip-head{grid-column:1/-1;padding:0 0 4px}
+  .strip-progress{margin-top:8px}
+  .strip-gate{grid-column:1/-1;margin-inline:calc(-1 * var(--pad));padding:22px var(--pad) 6px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .strip-gate::-webkit-scrollbar{display:none}
+  .reel{width:min(64vw,300px)}
+  .reel-frame{border-radius:18px}
+
+  .figs-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig{grid-column:auto;padding:12px 0 26px}
+  .fig + .fig{margin-left:0;padding-left:14px}
+  .fig:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .fig:nth-child(4){border-top:1px solid var(--rule)}
+  .fig b{font-size:clamp(54px,15vw,110px);margin:20px 0 12px}
+
+  .sec{padding-top:clamp(72px,16vw,120px)}
+  .sec-head{grid-column:1/-1;position:static;padding-right:0;margin-bottom:36px}
+  .sec-body{grid-column:1/-1}
+  .sub9{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hw-grid{grid-template-columns:1fr;row-gap:56px}
+  .hw--feature,.hw--w,.hw--n,.hw--l,.hw--r,.hw--push{grid-column:1/-1;margin-top:0;align-self:start}
+  .hw--feature .hw-cap{grid-template-columns:40px 1fr}
+  .hw--feature .hw-dd{grid-column:2;padding-top:12px}
+  .hw-cap h3,.hw--feature .hw-cap h3{font-size:clamp(21px,5.6vw,28px)}
+
+  .tool-toggle{grid-template-columns:40px minmax(0,1fr) 36px;padding-top:22px}
+  .tool-toggle .t{font-size:clamp(25px,7vw,40px)}
+  .tool-stack{padding-left:40px}
+  .tool-body{padding-left:40px}
+  .tool-inner{grid-template-columns:1fr;row-gap:22px}
+  .tool-inner img{height:auto;width:min(100%,280px)}
+
+  .spread{grid-template-columns:1fr;row-gap:56px}
+  .spread::before{display:none}
+  .also{grid-template-columns:40px 1fr}
+  .also > div:last-child{grid-column:2}
+
+  .mosaic{row-gap:36px}
+  .m1,.m6,.m7,.m8,.m-quote{grid-column:1/-1}
+  .m2,.m3,.m4,.m5{grid-column:auto;margin-top:0;align-self:start}
+  .m-quote{padding:8px 0}
+
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .how{grid-template-columns:1fr;row-gap:36px}
+
+  .contact-foot{grid-column:1/-1}
+  .contact-loc{grid-column:1/-1;grid-row:auto}
+  .foot p{grid-column:1/-1}
+  .foot a{grid-column:1/-1;justify-self:start}
+
+  .lb.is-v .lb-fig{grid-template-columns:1fr}
+  .lb:not(.is-v) .lb-cap{grid-template-columns:40px 1fr}
+  .lb:not(.is-v) .lb-cap > div:last-child{grid-column:2}
+  .lb.is-v video{width:min(calc(100vw - 2 * var(--pad)),calc((100svh - 300px) * 9 / 16))}
+  .lb-inner{place-items:start center}
+}
+@media (max-width:520px){
+  .skills{grid-template-columns:1fr}
+  .mosaic figcaption{font-size:12.5px}
+}
+@media (hover:none){
+  .strip-gate{scrollbar-width:none}
+}
+
+/* =========================================================
+   Reduced motion
+   ========================================================= */
 @media (prefers-reduced-motion:reduce){
-  *,*::after{animation:none!important;transition:none!important}
-  .card:first-child .w::after,.h.sing .w::after,.end .sing .w::after{clip-path:inset(-.3em -.2em -.3em -.2em)}
+  html{scroll-behavior:auto}
+  .js .hero-title .wi,.js .hero-fade,.js .reel-in,.lb[open] .lb-fig{animation:none!important}
+  .ul:hover::after,.contact-mail:hover::after{animation:none}
+  .tool-toggle:hover .t,.hw-media:hover .hw-clip img,.reel-frame:hover{transform:none}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#100">Skip to the video work</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<main>
-<section class="screen" id="000" data-sec="000" aria-label="Introduction">
-  <div class="top">
-    <nav aria-label="Sections"><a href="#100">Video work</a><a href="#200">AI tools</a><a href="#300">Web<span class="x"> and apps</span></a><a href="#400">Design</a><a class="x" href="#999">Contact</a></nav>
-    <button type="button" id="hold" hidden>Pause</button>
+<header class="nav" role="banner">
+  <div class="g12">
+    <a class="brand" href="#top">Seph Villarde<i>Portfolio</i></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#reels">Reels</a>
+      <a href="#film">Film</a>
+      <a href="#tools">AI tools</a>
+      <a href="#web">Web</a>
+      <a href="#design">Design</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta ul acc-link" href="mailto:s3phbusiness@gmail.com">Email me</a>
   </div>
-  <div class="bg"><picture><source media="(max-width:820px)" srcset="media/videoke-bg-m.jpg"><img src="media/videoke-bg.jpg" alt="" width="1280" height="720" fetchpriority="high"></picture></div>
-  <div class="count" id="count" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="cards" id="cards" aria-hidden="true">
-    <div class="card on"><span class="l"><span class="w" data-t="Seph">Seph</span></span><span class="l"><span class="w" data-t="Villarde">Villarde</span></span></div>
-    <div class="card"><span class="l"><span class="w" data-t="cuts">cuts</span></span><span class="l"><span class="w" data-t="video,">video,</span></span></div>
-    <div class="card"><span class="l"><span class="w" data-t="makes">makes</span></span><span class="l"><span class="w" data-t="it ">it </span><span class="w" data-t="move">move</span></span></div>
-    <div class="card"><span class="l"><span class="w" data-t="builds">builds</span></span><span class="l"><span class="w" data-t="the ">the </span><span class="w" data-t="tools">tools</span></span></div>
-  </div>
-  <div class="bar">
-    <div><h1>John Joseph “Seph” Villarde</h1><p>Video editor, motion designer, AI automation<br>Manila, Philippines · Remote, GMT+8<br>English and Tagalog</p></div>
-    <p class="say">I edit reels, ads and long-form videos, and I build the AI tools and automations around the edit. For the past year I’ve made the in-house content for an optical clinic and an AI-education brand in Manila.</p>
-    <div class="btns"><a class="btn" href="mailto:s3phbusiness@gmail.com">Email me</a><a class="btn alt" href="resume.pdf">Resume (PDF)</a></div>
-  </div>
-</section>
+</header>
 
-<section class="paper work" id="100" data-sec="100" aria-labelledby="h1">
-  <div class="spread">
-    <div class="comb" aria-hidden="true"></div>
-    <div class="pl">
-      <h2 class="h" id="h1">Video work</h2>
-      <div class="stage" id="stage" data-o="v" hidden>
-        <div class="pic"><img id="sImg" alt=""></div>
-        <div class="cap"><p class="num" id="sNum">101</p><p class="ds" id="sDs"></p><button class="btn" type="button" id="sPlay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span>Play<span class="x"> with sound</span></span></button></div>
-      </div>
+<main id="main">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="g12">
+    <div class="meta hero-fade" style="--d:.05s">
+      <div><span class="lab">Name</span>John Joseph “Seph” Villarde</div>
+      <div><span class="lab">Role</span>Video editor · Motion designer · AI automation</div>
+      <div><span class="lab">Based</span>Manila, Philippines · Remote, GMT+8 · English and Tagalog</div>
+      <div><span class="lab">Open to</span>Full-time remote, part-time and per-project work</div>
     </div>
-    <div class="pr">
-      <p class="lede">Pick a number to play it with sound. Each one also says how it was made: some are cut by hand, others use AI scenes, and I direct, review and finish every one.</p>
-      <div class="list" id="list">
-        <h3 style="margin-top:34px">Reels, shorts and ads</h3>
-        <ol>
-          <li class="song" id="101" data-k="tz-seafarer" data-o="v" data-d="30"><a href="media/tz-seafarer.mp4"><span class="no">101</span><span class="ti" data-t="Seafarer from Iloilo">Seafarer from Iloilo</span><span class="hw">AI-assisted edit</span><span class="tm">0:30</span><span class="ar">Tranzzie Eyeglasses, customer story, part 1 of 3</span></a><p class="ds" data-hw="AI-assisted edit">Interview reel with lower thirds, info cards, address banners and a branded end card.</p></li>
-          <li class="song" id="102" data-k="tz-rachel" data-o="v" data-d="26"><a href="media/tz-rachel.mp4"><span class="no">102</span><span class="ti" data-t="Rachel’s testimonial">Rachel’s testimonial</span><span class="hw">Hand-edited in Premiere</span><span class="tm">0:26</span><span class="ar">Tranzzie Eyeglasses, part 2</span></a><p class="ds" data-hw="Hand-edited in Premiere">Jump cuts, Premiere Composer transitions, sound effects and on-brand captions.</p></li>
-          <li class="song" id="103" data-k="tz-short9" data-o="v" data-d="22"><a href="media/tz-short9.mp4"><span class="no">103</span><span class="ti" data-t="₱999 photochromic promo">₱999 photochromic promo</span><span class="hw">Hand-edited in Premiere</span><span class="tm">0:22</span><span class="ar">Tranzzie Eyeglasses, 22-second short</span></a><p class="ds" data-hw="Hand-edited in Premiere">Fast product promo showing clear-indoors and dark-outdoors lenses, with price and location callouts.</p></li>
-          <li class="song" id="104" data-k="tz-antifog" data-o="v" data-d="37"><a href="media/tz-antifog.mp4"><span class="no">104</span><span class="ti" data-t="The Sinigang Test">The Sinigang Test</span><span class="hw">AI scenes + edit</span><span class="tm">0:37</span><span class="ar">Tranzzie Eyeglasses, anti-fog lens ad</span></a><p class="ds" data-hw="AI scenes + edit">A Tagalog comedy spot: steam from a pot of sinigang meets anti-fog lenses. Script, AI-generated scenes, captions and edit.</p></li>
-          <li class="song" id="105" data-k="tz-golf" data-o="v" data-d="52"><a href="media/tz-golf.mp4"><span class="no">105</span><span class="ti" data-t="Golf ni Jurie">Golf ni Jurie</span><span class="hw">AI scenes + edit</span><span class="tm">0:52</span><span class="ar">Tranzzie Eyeglasses, progressive lens ad</span></a><p class="ds" data-hw="AI scenes + edit">Story ad with Tagalog dialogue and captions. One of 20+ spots made in November 2026.</p></li>
-          <li class="song" id="106" data-k="ld-short" data-o="v" data-d="36"><a href="media/ld-short.mp4"><span class="no">106</span><span class="ti" data-t="Ice Pick Lobotomy">Ice Pick Lobotomy</span><span class="hw">My channel</span><span class="tm">0:36</span><span class="ar">Lethal Dose, my YouTube channel</span></a><p class="ds" data-hw="My channel">A history Short with animated 3D props, kinetic type and an ElevenLabs voice-over.</p></li>
-        </ol>
-        <h3>Film, course and long-form</h3>
-        <ol>
-          <li class="song" id="107" data-k="lwj-film" data-o="h" data-d="35"><a href="media/lwj-film.mp4"><span class="no">107</span><span class="ti" data-t="Ang Huling Ilaw">Ang Huling Ilaw</span><span class="hw">AI scenes + edit</span><span class="tm">0:35</span><span class="ar">LearnWithJurie, excerpt from a 4:19 AI short film</span></a><p class="ds" data-hw="AI scenes + edit">A cinematic ad for an AI course, with burned-in subtitles and a logo sting at the end. English and Taglish versions.</p></li>
-          <li class="song" id="108" data-k="lwj-teaser" data-o="h" data-d="35"><a href="media/lwj-teaser.mp4"><span class="no">108</span><span class="ti" data-t="AI course teaser trailer">AI course teaser trailer</span><span class="hw">AI scenes + edit</span><span class="tm">0:35</span><span class="ar">LearnWithJurie, 16:9 and 9:16 versions</span></a><p class="ds" data-hw="AI scenes + edit">Cut to music from more than a hundred AI-generated camera-move takes.</p></li>
-          <li class="song" id="109" data-k="lwj-course" data-o="h" data-d="30"><a href="media/lwj-course.mp4"><span class="no">109</span><span class="ti" data-t="Media Buying: Start Here">Media Buying: Start Here</span><span class="hw">AI-assisted edit</span><span class="tm">0:30</span><span class="ar">LearnWithJurie, one of 48 course lesson videos</span></a><p class="ds" data-hw="AI-assisted edit">An AI presenter (HeyGen) with screen graphics that walk through each step. Every lesson made in English and in Tagalog.</p></li>
-          <li class="song" id="110" data-k="ld-ep6" data-o="h" data-d="30"><a href="media/ld-ep6.mp4"><span class="no">110</span><span class="ti" data-t="Lethal Dose, episode 6">Lethal Dose, episode 6</span><span class="hw">My channel</span><span class="tm">0:30</span><span class="ar">My YouTube channel, excerpt from a 6:23 episode</span></a><p class="ds" data-hw="My channel">3D scenes in Three.js with a pixel-art layer in Remotion, a narrated script and a full sound mix.</p></li>
-          <li class="song" id="111" data-k="lwj-logo" data-o="h" data-d="7"><a href="media/lwj-logo.mp4"><span class="no">111</span><span class="ti" data-t="LearnWithJurie logo">LearnWithJurie logo</span><span class="hw">Motion design</span><span class="tm">0:07</span><span class="ar">LearnWithJurie, landscape and portrait</span></a><p class="ds" data-hw="Motion design">The play-button mark draws on and the wordmark lands, with sound design.</p></li>
-        </ol>
+
+    <h1 class="hero-title" id="hero-title">
+      <span class="ln"><span class="w"><span class="wi" style="--i:0">I</span></span> <span class="w"><span class="wi" style="--i:1">cut</span></span> <span class="w"><span class="wi" style="--i:2">the</span></span> <span class="w it"><span class="wi" style="--i:3">story&nbsp;<span style="font-family:var(--sans);font-style:normal">—</span></span></span></span>
+      <span class="ln"><span class="w"><span class="wi" style="--i:4">and</span></span> <span class="w"><span class="wi" style="--i:5">build</span></span> <span class="w"><span class="wi" style="--i:6">the</span></span> <span class="w it"><span class="wi" style="--i:7">tools</span></span></span>
+      <span class="ln ln--in"><span class="w"><span class="wi" style="--i:8">that</span></span> <span class="w"><span class="wi" style="--i:9">cut</span></span> <span class="w"><span class="wi" style="--i:10">it.</span></span></span>
+    </h1>
+
+    <p class="hero-intro hero-fade" style="--d:.85s">I edit reels, ads and long-form videos, and I build the AI tools and automations around the edit. For the past year I’ve made the in-house content for an optical clinic and an AI-education brand in Manila: customer stories, Tagalog ad spots, course videos, and the pipelines that draft new content every morning.</p>
+    <div class="hero-foot">
+      <p class="hero-time lab hero-fade" style="--d:1s">Local time in Manila<b data-clock>GMT+8</b></p>
+      <div class="hero-cta hero-fade" style="--d:1s">
+        <a class="ul acc-link" href="mailto:s3phbusiness@gmail.com">s3phbusiness@gmail.com</a>
+        <a class="ul" href="resume.pdf">Resume (PDF)<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="score" aria-labelledby="hs">
-  <h2 id="hs">The score so far</h2>
-  <ul>
-    <li><p class="led" data-v="48">48</p><p>course lesson videos, in English and Tagalog</p></li>
-    <li><p class="led" data-v="20+">20+</p><p>Tagalog AI ad spots in one month</p></li>
-    <li><p class="led" data-v="300+">300+</p><p>posters and social graphics for one brand</p></li>
-    <li><p class="led" data-v="33">33</p><p>episodes and Shorts posted on my own YouTube channel since Nov 2026</p></li>
-  </ul>
-</section>
-
-<section class="paper tools" id="200" data-sec="200" aria-labelledby="h2">
-  <div class="spread">
-    <div class="comb" aria-hidden="true"></div>
-    <div class="pl">
-      <h2 class="h" id="h2">AI tools around the edit</h2>
-      <div class="panels">
-        <div class="item" id="201"><a class="shot" href="img/ea.jpg" data-cap="Edit Assistant for Premiere Pro"><img src="img/ea.jpg" width="707" height="1280" loading="lazy" alt="Edit Assistant panel inside Premiere Pro with a checklist of edit steps"></a><span class="no">201</span><h3>Edit Assistant for Premiere Pro</h3><p>A chat panel inside Premiere. Tick what the edit needs: clean-up, a hook, transitions, punch-ins, titles, motion graphics, SFX or music. It writes one plan, and makes the edit only after you approve it.</p><p class="tech">Adobe CEP panel, Claude Agent SDK, MCP, ffmpeg, Whisper</p></div>
-        <div class="item" id="202"><a class="shot" href="img/sc.jpg" data-cap="Silence Cleaner"><img src="img/sc.jpg" width="483" height="1280" loading="lazy" alt="Silence Cleaner panel showing three podcast cameras"></a><span class="no">202</span><h3>Silence Cleaner with podcast mode</h3><p>Removes dead air, filler words and retakes. For podcasts it syncs every camera by its audio and cuts to whoever is talking.</p><p class="tech">Premiere panel, audio sync (GCC-PHAT), face and mouth detection</p></div>
+<!-- ===================== FILM STRIP ===================== -->
+<section class="strip" id="reels" aria-labelledby="reels-title">
+  <div class="g12">
+    <header class="strip-head">
+      <span class="lab">01 — Reels</span>
+      <h2 id="reels-title">Vertical <span class="it">reels,</span> shorts and ads</h2>
+      <p class="lede">Each tag says how a piece was made. Some are cut by hand in Premiere Pro. Others use AI-generated scenes or my own automated pipeline, and I still direct, review and finish every one.</p>
+      <p class="hint">Click or tap a reel to watch it with sound.</p>
+      <div class="strip-progress">
+        <span class="strip-count"><b data-count>01</b> / 06</span>
+        <span class="strip-bar" aria-hidden="true"><i></i></span>
+        <div class="strip-nav" hidden>
+          <button type="button" data-dir="-1" aria-label="Previous reels"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Next reels"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
       </div>
-    </div>
-    <div class="pr">
-      <p class="lede">I build with Claude Code, Gemini and other models, and I design each tool around a human check. Nothing posts or exports without someone saying yes.</p>
-      <ol>
-        <li class="item" id="203"><span class="no">203</span><div><h3>Daily content pipeline</h3><p>Every morning it drafts a carousel, two images and captions for LearnWithJurie’s Facebook page and puts them on a review page. A person approves each post and posts it.</p><p class="tech">launchd, headless Claude steps with locked-down permissions, Gemini images</p></div></li>
-        <li class="item" id="204"><span class="no">204</span><div><h3>Content Studio</h3><p>A content tool shared by several clients. Give it a topic and it writes copy in each brand’s voice, makes the image, renders the poster, then queues it for review and scheduling. 327 commits from May to October 2026.</p><p class="tech">Gemini, Nano Banana, Remotion, Facebook Graph API, Buffer, Docker</p></div></li>
-        <li class="item" id="205"><span class="no">205</span><div><h3>autoclip</h3><p>Turns a long video or a live stream into captioned 9:16 clips. It transcribes, picks the strongest moments, reframes to follow the face, and holds every clip for approval.</p><p class="tech">yt-dlp, Whisper, Claude, OpenCV, ffmpeg</p></div></li>
-        <li class="item" id="206"><span class="no">206</span><div><h3>n8n automations and chatbots</h3><p>Lesson builds: Gmail triage that sends a Telegram alert and drafts a reply, Facebook inbox sorting, and a 6 PM digest. I also wrote a Taglish sales and support chatbot for Salestek, a DITO Home WiFi reseller, on Botcake.</p><p class="tech">n8n, Botcake, Telegram, Gmail</p></div></li>
+    </header>
+
+    <div class="strip-gate">
+      <ol class="strip-track">
+        <li class="reel" data-item>
+          <div class="reel-in" style="--i:0">
+            <a class="reel-frame" href="media/tz-seafarer.mp4" data-play data-shape="v" data-poster="media/tz-seafarer.jpg" aria-label="Play “Seafarer from Iloilo” with sound">
+              <span class="reel-media"><video data-auto src="media/tz-seafarer.mp4" poster="media/tz-seafarer.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+              <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+            </a>
+            <div class="reel-cap">
+              <span class="n">01</span>
+              <h3>Seafarer from Iloilo</h3>
+              <p class="who">Tranzzie Eyeglasses · customer story, part 1 of 3</p>
+              <p class="desc">Interview reel with lower thirds, info cards, address banners and a branded end card.</p>
+              <span class="tag">AI-assisted edit</span>
+            </div>
+          </div>
+        </li>
+        <li class="reel" data-item>
+          <div class="reel-in" style="--i:1">
+            <a class="reel-frame" href="media/tz-rachel.mp4" data-play data-shape="v" data-poster="media/tz-rachel.jpg" aria-label="Play “Rachel’s testimonial” with sound">
+              <span class="reel-media"><video data-auto src="media/tz-rachel.mp4" poster="media/tz-rachel.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+              <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+            </a>
+            <div class="reel-cap">
+              <span class="n">02</span>
+              <h3>Rachel’s testimonial</h3>
+              <p class="who">Tranzzie Eyeglasses · part 2</p>
+              <p class="desc">Jump cuts, Premiere Composer transitions, sound effects and on-brand captions.</p>
+              <span class="tag">Hand-edited in Premiere</span>
+            </div>
+          </div>
+        </li>
+        <li class="reel" data-item>
+          <div class="reel-in" style="--i:2">
+            <a class="reel-frame" href="media/tz-short9.mp4" data-play data-shape="v" data-poster="media/tz-short9.jpg" aria-label="Play “₱999 photochromic promo” with sound">
+              <span class="reel-media"><video data-auto src="media/tz-short9.mp4" poster="media/tz-short9.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+              <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+            </a>
+            <div class="reel-cap">
+              <span class="n">03</span>
+              <h3>₱999 photochromic promo</h3>
+              <p class="who">Tranzzie Eyeglasses · 22-second short</p>
+              <p class="desc">Fast product promo showing clear-indoors and dark-outdoors lenses, with price and location callouts.</p>
+              <span class="tag">Hand-edited in Premiere</span>
+            </div>
+          </div>
+        </li>
+        <li class="reel" data-item>
+          <div class="reel-in" style="--i:3">
+            <a class="reel-frame" href="media/tz-antifog.mp4" data-play data-shape="v" data-poster="media/tz-antifog.jpg" aria-label="Play “The Sinigang Test” with sound">
+              <span class="reel-media"><video data-auto src="media/tz-antifog.mp4" poster="media/tz-antifog.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+              <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+            </a>
+            <div class="reel-cap">
+              <span class="n">04</span>
+              <h3>The Sinigang Test</h3>
+              <p class="who">Tranzzie Eyeglasses · anti-fog lens ad</p>
+              <p class="desc">A Tagalog comedy spot: steam from a pot of sinigang meets anti-fog lenses. Script, AI-generated scenes, captions and edit.</p>
+              <span class="tag">AI scenes + edit</span>
+            </div>
+          </div>
+        </li>
+        <li class="reel" data-item>
+          <div class="reel-in" style="--i:4">
+            <a class="reel-frame" href="media/tz-golf.mp4" data-play data-shape="v" data-poster="media/tz-golf.jpg" aria-label="Play “Golf ni Jurie” with sound">
+              <span class="reel-media"><video data-auto src="media/tz-golf.mp4" poster="media/tz-golf.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+              <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+            </a>
+            <div class="reel-cap">
+              <span class="n">05</span>
+              <h3>Golf ni Jurie</h3>
+              <p class="who">Tranzzie Eyeglasses · progressive lens ad</p>
+              <p class="desc">Story ad with Tagalog dialogue and captions. One of 20+ spots made in November 2026.</p>
+              <span class="tag">AI scenes + edit</span>
+            </div>
+          </div>
+        </li>
+        <li class="reel" data-item>
+          <div class="reel-in" style="--i:5">
+            <a class="reel-frame" href="media/ld-short.mp4" data-play data-shape="v" data-poster="media/ld-short.jpg" aria-label="Play “Ice Pick Lobotomy” with sound">
+              <span class="reel-media"><video data-auto src="media/ld-short.mp4" poster="media/ld-short.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+              <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+            </a>
+            <div class="reel-cap">
+              <span class="n">06</span>
+              <h3>Ice Pick Lobotomy</h3>
+              <p class="who">Lethal Dose · my YouTube channel</p>
+              <p class="desc">A history Short with animated 3D props, kinetic type and an ElevenLabs voice-over.</p>
+              <span class="tag">My channel</span>
+            </div>
+          </div>
+        </li>
       </ol>
     </div>
   </div>
 </section>
 
-<section class="web" id="300" data-sec="300" aria-labelledby="h3">
-  <h2 class="h lyric" id="h3"><span class="vh">Websites and business apps</span><span aria-hidden="true"><span class="w" data-t="Websites ">Websites </span><span class="w" data-t="and ">and </span><br><span class="w" data-t="business ">business </span><span class="w" data-t="apps">apps</span></span></h2>
-  <p class="lede">Built with AI coding tools, from planning through testing to deployment.</p>
-  <div class="app a">
-    <div class="two"><a class="shot" href="img/crm-orders.jpg" data-cap="Clinic CRM, orders board (sample data)"><img src="img/crm-orders.jpg" width="1280" height="900" loading="lazy" alt="Orders board in the clinic CRM, dark theme"></a><a class="shot" href="img/crm-customer.jpg" data-cap="Clinic CRM, customer record (sample data)"><img src="img/crm-customer.jpg" width="1280" height="900" loading="lazy" alt="Customer record with prescription and sales history"></a></div>
-    <div class="item" id="301"><span class="no">301</span><h3>Clinic CRM for Tranzzie Eyeglasses</h3><p>Customers, prescriptions, sales and payments, inventory, an orders board, cash close and receipt printing for each branch. Tested with 56 unit tests and 7 end-to-end flows. Screenshots show sample data.</p><p class="tech">Next.js 15, Supabase with row-level security, Vitest, Playwright, Vercel</p></div>
-  </div>
-  <div class="app b">
-    <a class="shot" href="img/lwj-lesson.jpg" data-cap="Course website, lesson page"><img src="img/lwj-lesson.jpg" width="953" height="1280" loading="lazy" alt="Lesson page of the course website with video and lesson list"></a>
-    <div class="item" id="302"><span class="no">302</span><h3>Course website for LearnWithJurie</h3><p>For a ₱999 media-buying course: a sales page, GCash checkout confirmed by an admin, login by email link, lesson progress and a community page. Built and waiting for launch.</p><p class="tech">Node with no dependencies, SQLite, email-link login</p></div>
-    <div class="item" id="303"><span class="no">303</span><h3>Doctor schedule board</h3><p>A weekly board for the clinic’s visiting doctors that staff can edit from a phone. Live on Cloudflare Workers.</p><p class="tech">Cloudflare Workers, D1 database, API tests</p></div>
-  </div>
-</section>
-
-<section class="paper wall" id="400" data-sec="400" aria-labelledby="h4">
-  <h2 class="h" id="h4">Posters and brand design</h2>
-  <p class="lede">Social posts, menu boards and mockups for small Filipino businesses.</p>
-  <div class="row">
-    <figure style="--r:.8" id="401"><a class="shot" href="img/d07.jpg" data-cap="Menu posters built from a real food shoot, Doon sa Masarap"><img src="img/d07.jpg" loading="lazy" alt="Bagnet rice menu poster"></a><figcaption><b>401</b><b>Menu posters from a real food shoot</b><span>Doon sa Masarap</span></figcaption></figure>
-    <figure style="--r:.8" id="402"><a class="shot" href="img/d08.jpg" data-cap="Best-seller poster, Doon sa Masarap"><img src="img/d08.jpg" loading="lazy" alt="Sisig rice menu poster"></a><figcaption><b>402</b><b>Best-seller poster</b><span>Doon sa Masarap</span></figcaption></figure>
-    <figure style="--r:.8" id="403"><a class="shot" href="img/d11.jpg" data-cap="Menu post concept, Shawarma Biryani PH"><img src="img/d11.jpg" loading="lazy" alt="Art deco chicken biryani menu post"></a><figcaption><b>403</b><b>Menu post concept</b><span>Shawarma Biryani PH</span></figcaption></figure>
-    <figure style="--r:.8" id="404"><a class="shot" href="img/d06.jpg" data-cap="AI product shot and layout"><img src="img/d06.jpg" loading="lazy" alt="Poster of a green frame floating above a soft shadow"></a><figcaption><b>404</b><b>AI product shot and layout</b></figcaption></figure>
-  </div>
-  <div class="row wide">
-    <figure style="--r:1.2" id="405"><a class="shot" href="img/d03.jpg" data-cap="₱999 photochromic campaign, Tranzzie Eyeglasses"><img src="img/d03.jpg" loading="lazy" alt="Six ₱999 photochromic lens posters in different colourways"></a><figcaption><b>405</b><b>₱999 photochromic campaign</b><span>Tranzzie Eyeglasses</span></figcaption></figure>
-    <figure style="--r:1.209" id="406"><a class="shot" href="img/d05.jpg" data-cap="24 AI product posters, Tranzzie Eyeglasses"><img src="img/d05.jpg" loading="lazy" alt="Grid of 24 AI product posters for eyewear"></a><figcaption><b>406</b><b>24 AI product posters</b><span>Tranzzie Eyeglasses</span></figcaption></figure>
-  </div>
-  <div class="row wide">
-    <figure style="--r:2.011" id="407"><a class="shot" href="img/d04.jpg" data-cap="Halloween series, Tranzzie Eyeglasses"><img src="img/d04.jpg" loading="lazy" alt="Halloween poster series for an eyewear shop"></a><figcaption><b>407</b><b>Halloween series</b><span>Tranzzie Eyeglasses</span></figcaption></figure>
-    <figure style="--r:1.795" id="408"><a class="shot" href="img/d13.jpg" data-cap="Book cover mockup, Coach Eds"><img src="img/d13.jpg" loading="lazy" alt="Book cover mockup for The Mindshift Code"></a><figcaption><b>408</b><b>Book cover mockup</b><span>Coach Eds</span></figcaption></figure>
+<!-- ===================== FIGURES ===================== -->
+<section class="figs" aria-labelledby="figs-title">
+  <h2 class="sr" id="figs-title">Key figures</h2>
+  <div class="g12">
+    <div class="figs-row">
+      <div class="fig"><span class="lab">Course videos</span><b class="acc"><span>48</span></b><p>course lesson videos, in English and Tagalog</p></div>
+      <div class="fig"><span class="lab">Ad spots</span><b><span>20+</span></b><p>Tagalog AI ad spots in one month</p></div>
+      <div class="fig"><span class="lab">Design</span><b><span>300+</span></b><p>posters and social graphics for one brand</p></div>
+      <div class="fig"><span class="lab">Own channel</span><b><span>33</span></b><p>episodes and Shorts posted on my own YouTube channel since Nov 2026</p></div>
+    </div>
   </div>
 </section>
 
-<section class="paper skills" id="500" data-sec="500" aria-labelledby="h5">
-  <h2 class="h" id="h5">Skills and tools</h2>
-  <div class="cols">
-    <div><h3>Editing and motion</h3><ul><li>Premiere Pro</li><li>Premiere Composer</li><li>After Effects</li><li>CapCut</li><li>Media Encoder</li><li>Remotion</li><li>Three.js</li><li>ffmpeg</li></ul></div>
-    <div><h3>Design</h3><ul><li>Photoshop</li><li>Illustrator</li><li>Blender (basics)</li><li>Social posters</li><li>Thumbnails</li><li>Brand kits</li></ul></div>
-    <div><h3>AI generation</h3><ul><li>Seedance</li><li>Google Veo and Flow</li><li>Higgsfield</li><li>Nano Banana</li><li>HeyGen</li><li>ElevenLabs</li><li>Whisper</li></ul></div>
-    <div><h3>Automation and web</h3><ul><li>Claude Code</li><li>n8n</li><li>Botcake</li><li>Facebook Graph API</li><li>YouTube Data API</li><li>Buffer</li><li>Next.js</li><li>Supabase</li><li>Cloudflare Workers</li></ul></div>
-  </div>
-  <div class="vows">
-    <div><h3>Fast first cuts</h3><p>My own tools transcribe, clean up and rough-cut the footage, so my time goes into story, pacing and polish.</p></div>
-    <div><h3>English, Tagalog, Taglish</h3><p>I keep every video in its original language, and I can write scripts and captions for Filipino audiences.</p></div>
-    <div><h3>Human in the loop</h3><p>Every automation I build waits for an approval before anything is posted, sent or exported.</p></div>
+<!-- ===================== HORIZONTAL WORK ===================== -->
+<section class="sec" id="film" aria-labelledby="film-title">
+  <div class="g12">
+    <header class="sec-head">
+      <span class="lab">02 — Horizontal</span>
+      <h2 id="film-title">Film, course and <span class="it">long-form</span></h2>
+      <p class="lede">A short film, a trailer, course lessons, a logo sting and my own channel. Select any frame to watch it with sound.</p>
+    </header>
+
+    <div class="sec-body">
+      <div class="sub9 hw-grid">
+
+        <article class="hw hw--feature" data-item>
+          <a class="hw-media" href="media/lwj-film.mp4" data-play data-shape="h" data-poster="media/lwj-film.jpg" aria-label="Play “Ang Huling Ilaw: an AI short film” with sound">
+            <span class="hw-clip">
+              <img src="media/lwj-film.jpg" alt="Still from Ang Huling Ilaw: an elderly woman holds a glowing prism by a rainy window" width="960" height="540" loading="lazy" decoding="async">
+              <video data-auto src="media/lwj-film.mp4" poster="media/lwj-film.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+          </a>
+          <div class="hw-cap">
+            <span class="n">01</span>
+            <div class="hw-tt"><h3>Ang Huling Ilaw: an AI short film</h3><p class="who">LearnWithJurie · 4:19 film, English and Taglish versions (excerpt)</p></div>
+            <div class="hw-dd"><p class="desc">A cinematic ad for an AI course, with burned-in subtitles and a logo sting at the end.</p><span class="tag">AI scenes + edit</span></div>
+          </div>
+        </article>
+
+        <article class="hw hw--w" data-item>
+          <a class="hw-media" href="media/lwj-teaser.mp4" data-play data-shape="h" data-poster="media/lwj-teaser.jpg" aria-label="Play “AI course teaser trailer” with sound">
+            <span class="hw-clip"><img src="media/lwj-teaser.jpg" alt="Still from the AI course teaser trailer" width="960" height="540" loading="lazy" decoding="async"></span>
+            <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+          </a>
+          <div class="hw-cap">
+            <span class="n">02</span>
+            <h3>AI course teaser trailer</h3>
+            <p class="who">LearnWithJurie · 16:9 and 9:16 versions</p>
+            <p class="desc">Cut to music from more than a hundred AI-generated camera-move takes.</p>
+            <span class="tag">AI scenes + edit</span>
+          </div>
+        </article>
+
+        <article class="hw hw--n hw--end" data-item>
+          <a class="hw-media" href="media/lwj-course.mp4" data-play data-shape="h" data-poster="media/lwj-course.jpg" aria-label="Play “Media Buying course: Start Here” with sound">
+            <span class="hw-clip"><img src="media/lwj-course.jpg" alt="Still from the Media Buying course lesson with an AI presenter" width="960" height="540" loading="lazy" decoding="async"></span>
+            <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+          </a>
+          <div class="hw-cap">
+            <span class="n">03</span>
+            <h3>Media Buying course: Start Here</h3>
+            <p class="who">LearnWithJurie · one of 48 lesson videos</p>
+            <p class="desc">An AI presenter (HeyGen) with screen graphics that walk through each step. Every lesson made in English and in Tagalog.</p>
+            <span class="tag">AI-assisted edit</span>
+          </div>
+        </article>
+
+        <article class="hw hw--n hw--l" data-item>
+          <a class="hw-media" href="media/lwj-logo.mp4" data-play data-shape="h" data-poster="media/lwj-logo.jpg" aria-label="Play “LearnWithJurie logo animation” with sound">
+            <span class="hw-clip"><img src="media/lwj-logo.jpg" alt="Still from the LearnWithJurie logo animation on a white background" width="960" height="540" loading="lazy" decoding="async"></span>
+            <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+          </a>
+          <div class="hw-cap">
+            <span class="n">04</span>
+            <h3>LearnWithJurie logo animation</h3>
+            <p class="who">LearnWithJurie · 7-second sting, landscape and portrait</p>
+            <p class="desc">The play-button mark draws on and the wordmark lands, with sound design.</p>
+            <span class="tag">Motion design</span>
+          </div>
+        </article>
+
+        <article class="hw hw--w hw--r" data-item>
+          <a class="hw-media" href="media/ld-ep6.mp4" data-play data-shape="h" data-poster="media/ld-ep6.jpg" aria-label="Play “Lethal Dose, episode 6” with sound">
+            <span class="hw-clip"><img src="media/ld-ep6.jpg" alt="Still from Lethal Dose episode 6, 3D and pixel art" width="960" height="540" loading="lazy" decoding="async"></span>
+            <span class="chip"><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 0l8 5-8 5z" fill="currentColor"/></svg>Play</span>
+          </a>
+          <div class="hw-cap">
+            <span class="n">05</span>
+            <h3>Lethal Dose, episode 6</h3>
+            <p class="who">My YouTube channel · 6:23 episode (excerpt)</p>
+            <p class="desc">3D scenes in Three.js with a pixel-art layer in Remotion, a narrated script and a full sound mix.</p>
+            <span class="tag">My channel</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="end" id="999" data-sec="999" aria-labelledby="h9">
-  <h2 class="lyric" id="h9"><span class="vh">Have footage that needs a cut?</span><span aria-hidden="true"><span class="w" data-t="Have ">Have </span><br class="m"><span class="w" data-t="footage ">footage </span><br><span class="w" data-t="that ">that </span><span class="w" data-t="needs ">needs </span><br><span class="w" data-t="a ">a </span><span class="w" data-t="cut?">cut?</span></span></h2>
-  <div class="go">
-    <div><p>Open to full-time remote, part-time and per-project work in video editing, motion graphics, AI automation and content.</p><a class="mail" href="mailto:s3phbusiness@gmail.com">s3phbusiness@gmail.com</a></div>
-    <div class="btns"><a class="btn" href="resume.pdf">Resume (PDF)</a><a class="btn alt" href="https://www.youtube.com/@LethalDoseFiles">My YouTube channel</a></div>
+<!-- ===================== AI TOOLS ===================== -->
+<section class="sec" id="tools" aria-labelledby="tools-title">
+  <div class="g12">
+    <header class="sec-head">
+      <span class="lab">03 — AI tools</span>
+      <h2 id="tools-title">Tools built <span class="it">around</span> the edit</h2>
+      <p class="lede">I build with Claude Code, Gemini and other models, and I design each tool around a human check. Nothing posts or exports without someone saying yes.</p>
+    </header>
+
+    <div class="sec-body">
+      <ol class="tools">
+        <li class="tool">
+          <h3 class="tool-h"><button class="tool-toggle" type="button" aria-expanded="true" aria-controls="tool-1"><span class="n">01</span><span class="t">Edit Assistant for Premiere Pro</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <p class="tool-stack stack">Adobe CEP panel · Claude Agent SDK · MCP · ffmpeg · Whisper</p>
+          <div class="tool-body" id="tool-1"><div class="tool-inner">
+            <p>A chat panel inside Premiere. Tick what the edit needs: clean-up, a hook, transitions, punch-ins, titles, motion graphics, SFX or music. It writes one plan, and makes the edit only after you approve it.</p>
+            <img src="img/ea.jpg" alt="Edit Assistant panel inside Premiere Pro with a checklist of edit steps" width="707" height="1280" loading="lazy" decoding="async">
+          </div></div>
+        </li>
+        <li class="tool">
+          <h3 class="tool-h"><button class="tool-toggle" type="button" aria-expanded="true" aria-controls="tool-2"><span class="n">02</span><span class="t">Silence Cleaner with multicam podcast mode</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <p class="tool-stack stack">Premiere panel · audio sync (GCC-PHAT) · face and mouth detection</p>
+          <div class="tool-body" id="tool-2"><div class="tool-inner">
+            <p>Removes dead air, filler words and retakes. For podcasts it syncs every camera by its audio and cuts to whoever is talking.</p>
+            <img src="img/sc.jpg" alt="Silence Cleaner panel showing three podcast cameras" width="483" height="1280" loading="lazy" decoding="async">
+          </div></div>
+        </li>
+        <li class="tool">
+          <h3 class="tool-h"><button class="tool-toggle" type="button" aria-expanded="true" aria-controls="tool-3"><span class="n">03</span><span class="t">Daily content pipeline</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <p class="tool-stack stack">launchd · headless Claude steps with locked-down permissions · Gemini images</p>
+          <div class="tool-body" id="tool-3"><div class="tool-inner">
+            <p>Every morning it drafts a carousel, two images and captions for LearnWithJurie’s Facebook page and puts them on a review page. A person approves each post and posts it.</p>
+          </div></div>
+        </li>
+        <li class="tool">
+          <h3 class="tool-h"><button class="tool-toggle" type="button" aria-expanded="true" aria-controls="tool-4"><span class="n">04</span><span class="t">Content Studio</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <p class="tool-stack stack">Gemini · Nano Banana · Remotion · Facebook Graph API · Buffer · Docker</p>
+          <div class="tool-body" id="tool-4"><div class="tool-inner">
+            <p>A content tool shared by several clients. Give it a topic and it writes copy in each brand’s voice, makes the image, renders the poster, then queues it for review and scheduling. 327 commits from May to October 2026.</p>
+          </div></div>
+        </li>
+        <li class="tool">
+          <h3 class="tool-h"><button class="tool-toggle" type="button" aria-expanded="true" aria-controls="tool-5"><span class="n">05</span><span class="t">autoclip</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <p class="tool-stack stack">yt-dlp · Whisper · Claude · OpenCV · ffmpeg</p>
+          <div class="tool-body" id="tool-5"><div class="tool-inner">
+            <p>Turns a long video or a live stream into captioned 9:16 clips. It transcribes, picks the strongest moments, reframes to follow the face, and holds every clip for approval.</p>
+          </div></div>
+        </li>
+        <li class="tool">
+          <h3 class="tool-h"><button class="tool-toggle" type="button" aria-expanded="true" aria-controls="tool-6"><span class="n">06</span><span class="t">n8n automations and chatbots</span><span class="pm" aria-hidden="true"></span></button></h3>
+          <p class="tool-stack stack">n8n · Botcake · Telegram · Gmail</p>
+          <div class="tool-body" id="tool-6"><div class="tool-inner">
+            <p>Lesson builds: Gmail triage that sends a Telegram alert and drafts a reply, Facebook inbox sorting, and a 6 PM digest. I also wrote a Taglish sales and support chatbot for Salestek, a DITO Home WiFi reseller, on Botcake.</p>
+          </div></div>
+        </li>
+      </ol>
+    </div>
   </div>
-  <footer class="foot"><span>© 2026 John Joseph Villarde</span><span>Manila, Philippines · Remote, GMT+8 · English and Tagalog</span></footer>
 </section>
+
+<!-- ===================== WEB ===================== -->
+<section class="sec" id="web" aria-labelledby="web-title">
+  <div class="g12">
+    <header class="sec-head">
+      <span class="lab">04 — Web</span>
+      <h2 id="web-title">Websites and <span class="it">business</span> apps</h2>
+      <p class="lede">Built with AI coding tools, from planning through testing to deployment.</p>
+    </header>
+
+    <div class="sec-body">
+      <div class="spread">
+        <article class="page page--a">
+          <figure class="page-fig">
+            <img class="s1" src="img/crm-orders.jpg" alt="Orders board in the clinic CRM, dark theme" width="1280" height="900" loading="lazy" decoding="async">
+            <img class="s2" src="img/crm-customer.jpg" alt="Customer record with prescription and sales history" width="1280" height="900" loading="lazy" decoding="async">
+            <figcaption class="lab">Screenshots show sample data</figcaption>
+          </figure>
+          <div class="page-cap">
+            <span class="n">01</span>
+            <h3>Clinic CRM for Tranzzie Eyeglasses</h3>
+            <p>Customers, prescriptions, sales and payments, inventory, an orders board, cash close and receipt printing for each branch. Tested with 56 unit tests and 7 end-to-end flows. Screenshots show sample data.</p>
+            <p class="stack">Next.js 15 · Supabase with row-level security · Vitest · Playwright · Vercel</p>
+          </div>
+        </article>
+        <article class="page page--b">
+          <figure class="page-fig">
+            <img src="img/lwj-lesson.jpg" alt="Lesson page of the course website with video and lesson list" width="953" height="1280" loading="lazy" decoding="async">
+          </figure>
+          <div class="page-cap">
+            <span class="n">02</span>
+            <h3>Course website for LearnWithJurie</h3>
+            <p>For a ₱999 media-buying course: a sales page, GCash checkout confirmed by an admin, login by email link, lesson progress and a community page. Built and waiting for launch.</p>
+            <p class="stack">Node with no dependencies · SQLite · email-link login</p>
+          </div>
+        </article>
+      </div>
+      <article class="also">
+        <span class="n">03</span>
+        <h3>Doctor schedule board</h3>
+        <div>
+          <p>A weekly board for the clinic’s visiting doctors that staff can edit from a phone. Live on Cloudflare Workers.</p>
+          <p class="stack">Cloudflare Workers · D1 database · API tests</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DESIGN ===================== -->
+<section class="sec" id="design" aria-labelledby="design-title">
+  <div class="g12">
+    <header class="sec-head">
+      <span class="lab">05 — Design</span>
+      <h2 id="design-title">Posters and <span class="it">brand</span> design</h2>
+      <p class="lede">Social posts, menu boards and mockups for small Filipino businesses.</p>
+    </header>
+
+    <div class="sec-body">
+      <div class="sub9 mosaic">
+        <figure class="m1"><img src="img/d05.jpg" alt="Grid of 24 AI product posters for eyewear" width="700" height="579" loading="lazy" decoding="async"><figcaption><b>Fig. 1</b><span>24 AI product posters · Tranzzie Eyeglasses</span></figcaption></figure>
+        <figure class="m2"><img src="img/d06.jpg" alt="Poster of a green frame floating above a soft shadow" width="564" height="700" loading="lazy" decoding="async"><figcaption><b>Fig. 2</b><span>AI product shot and layout</span></figcaption></figure>
+        <figure class="m3"><img src="img/d07.jpg" alt="Bagnet rice menu poster" width="560" height="700" loading="lazy" decoding="async"><figcaption><b>Fig. 3</b><span>Menu posters built from a real food shoot · Doon sa Masarap</span></figcaption></figure>
+        <figure class="m4"><img src="img/d08.jpg" alt="Sisig rice menu poster" width="560" height="700" loading="lazy" decoding="async"><figcaption><b>Fig. 4</b><span>Best-seller poster · Doon sa Masarap</span></figcaption></figure>
+        <figure class="m5"><img src="img/d11.jpg" alt="Art deco chicken biryani menu post" width="544" height="700" loading="lazy" decoding="async"><figcaption><b>Fig. 5</b><span>Menu post concept · Shawarma Biryani PH</span></figcaption></figure>
+        <figure class="m6"><img src="img/d04.jpg" alt="Halloween poster series for an eyewear shop" width="700" height="348" loading="lazy" decoding="async"><figcaption><b>Fig. 6</b><span>Halloween series · Tranzzie Eyeglasses</span></figcaption></figure>
+        <figure class="m7"><img src="img/d13.jpg" alt="Book cover mockup for The Mindshift Code" width="700" height="390" loading="lazy" decoding="async"><figcaption><b>Fig. 7</b><span>Book cover mockup · Coach Eds</span></figcaption></figure>
+        <div class="m-quote"><p>300+ posters and social graphics for one brand.</p><span class="lab">From the figures above</span></div>
+        <figure class="m8"><img src="img/d03.jpg" alt="Six ₱999 photochromic lens posters in different colourways" width="700" height="583" loading="lazy" decoding="async"><figcaption><b>Fig. 8</b><span>₱999 photochromic campaign · Tranzzie Eyeglasses</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section class="sec" id="skills" aria-labelledby="skills-title">
+  <div class="g12">
+    <header class="sec-head">
+      <span class="lab">06 — Skills</span>
+      <h2 id="skills-title">Skills and <span class="it">tools</span></h2>
+    </header>
+
+    <div class="sec-body">
+      <div class="sub9 skills">
+        <div class="skill-col"><h3>Editing and motion</h3><ul><li>Premiere Pro</li><li>Premiere Composer</li><li>After Effects</li><li>CapCut</li><li>Media Encoder</li><li>Remotion</li><li>Three.js</li><li>ffmpeg</li></ul></div>
+        <div class="skill-col"><h3>Design</h3><ul><li>Photoshop</li><li>Illustrator</li><li>Blender (basics)</li><li>Social posters</li><li>Thumbnails</li><li>Brand kits</li></ul></div>
+        <div class="skill-col"><h3>AI generation</h3><ul><li>Seedance</li><li>Google Veo and Flow</li><li>Higgsfield</li><li>Nano Banana</li><li>HeyGen</li><li>ElevenLabs</li><li>Whisper</li></ul></div>
+        <div class="skill-col"><h3>Automation and web</h3><ul><li>Claude Code</li><li>n8n</li><li>Botcake</li><li>Facebook Graph API</li><li>YouTube Data API</li><li>Buffer</li><li>Next.js</li><li>Supabase</li><li>Cloudflare Workers</li></ul></div>
+      </div>
+      <div class="sub9 how">
+        <div><span class="lab">01</span><h3>Fast first cuts</h3><p>My own tools transcribe, clean up and rough-cut the footage, so my time goes into story, pacing and polish.</p></div>
+        <div><span class="lab">02</span><h3>English, Tagalog, Taglish</h3><p>I keep every video in its original language, and I can write scripts and captions for Filipino audiences.</p></div>
+        <div><span class="lab">03</span><h3>Human in the loop</h3><p>Every automation I build waits for an approval before anything is posted, sent or exported.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="g12">
+    <span class="lab contact-kicker">07 — Contact</span>
+    <h2 class="contact-title" id="contact-title">
+      <span class="ln"><span class="w"><span class="wi">Have</span></span> <span class="w"><span class="wi">footage</span></span> <span class="w"><span class="wi">that</span></span></span>
+      <span class="ln"><span class="w it"><span class="wi">needs</span></span> <span class="w it"><span class="wi">a</span></span> <span class="w it"><span class="wi">cut?</span></span></span>
+    </h2>
+    <a class="contact-mail" href="mailto:s3phbusiness@gmail.com">s3phbusiness@gmail.com</a>
+    <p class="contact-loc lab">Manila, Philippines · Remote, GMT+8 · English and Tagalog</p>
+    <div class="contact-foot">
+      <p>Open to full-time remote, part-time and per-project work in video editing, motion graphics, AI automation and content.</p>
+      <div class="contact-links">
+        <a class="ul" href="resume.pdf">Resume (PDF)<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        <a class="ul" href="https://www.youtube.com/@LethalDoseFiles">My YouTube channel<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<nav class="remote" id="remote" aria-label="Number keypad">
-  <button class="face" type="button" id="face" aria-label="Open the number keypad" aria-expanded="false" aria-controls="pad"><span class="disp" id="disp" aria-hidden="true"></span><b id="faceT">Type a number</b><svg class="k" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0h6v5H0zM8 0h6v5H8zM16 0h6v5h-6zM0 7h6v5H0zM8 7h6v5H8zM16 7h6v5h-6zM0 14h6v5H0zM8 14h6v5H8zM16 14h6v5h-6zM8 21h6v5H8z"/></svg></button>
-  <div class="pad" id="pad">
-    <p class="msg" id="msg" role="status">Every piece has a number. Try 104, or use your keyboard.</p>
-    <div class="keys" id="keys"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="f" data-a="clear">Clear</button><button type="button">0</button><button type="button" class="f p" data-a="shuffle">Shuffle</button></div>
-    <div class="dir"><a href="#100"><span>100</span><span>Video work</span></a><a href="#200"><span>200</span><span>AI tools</span></a><a href="#300"><span>300</span><span>Web and apps</span></a><a href="#400"><span>400</span><span>Design</span></a><a href="#500"><span>500</span><span>Skills</span></a><a href="#999"><span>999</span><span>Contact</span></a></div>
+<footer class="foot">
+  <div class="g12">
+    <p>© 2026 John Joseph Villarde · Manila, Philippines</p>
+    <a class="ul" href="#top">Back to top</a>
   </div>
-</nav>
+</footer>
 
-<dialog class="lb" id="lb" aria-labelledby="lbT">
-  <div class="lbs" id="lbs"></div>
-  <div class="lbb" id="lbb"><span class="disp" id="lbD" aria-hidden="true"></span><div><p class="lbt" id="lbT"></p><p class="lbm" id="lbM"></p></div><div class="lbn"><button class="btn alt" type="button" id="lbP">Previous</button><button class="btn alt" type="button" id="lbN">Next</button><button class="btn" type="button" id="lbX">Close</button></div></div>
+<!-- Lightbox player -->
+<dialog class="lb" id="lb" aria-labelledby="lb-title">
+  <button class="lb-close" type="button">Close<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  <div class="lb-inner">
+    <figure class="lb-fig">
+      <div class="lb-frame"><video controls playsinline preload="none"></video></div>
+      <figcaption class="lb-cap">
+        <span class="n lb-n"></span>
+        <div><h2 class="lb-title" id="lb-title">Video</h2><p class="who lb-who"></p></div>
+        <div><p class="lb-desc"></p><span class="tag lb-tag"></span></div>
+      </figcaption>
+    </figure>
+  </div>
 </dialog>
 
+<div class="cursor" aria-hidden="true"><span>Play</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script>
-(function(){
-'use strict';
-var $=function(i){return document.getElementById(i)}, M='media/';
-var each=function(l,f){Array.prototype.forEach.call(l,f)};
-function part(f){try{f()}catch(e){if(window.console)console.error(e)}}
-var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var SMALL=matchMedia('(max-width:820px)');
-var net=navigator.connection||{}, LITE=!!net.saveData||/2g/.test(net.effectiveType||'');
+(function () {
+  'use strict';
+  try {
+    var html = document.documentElement;
+    var safe = function (name, fn) { try { fn(); } catch (e) { if (window.console) console.warn('[' + name + ']', e); } };
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var hasGsap = !!(window.gsap && window.ScrollTrigger);
+    var lenis = null;
+    var lbOpen = false;
+    var strip = $('.strip');
+    var gate = $('.strip-gate');
+    var track = $('.strip-track');
 
-/* ---- seven-segment digits ---- */
-var SEG={a:'9,4 51,4 43,14 17,14',b:'54,7 54,48 49,52 44,46 44,17',c:'54,56 54,97 44,87 44,58 49,52',d:'9,100 51,100 43,90 17,90',e:'6,56 11,52 16,58 16,87 6,97',f:'6,7 16,17 16,46 11,52 6,48',g:'12,52 17,47 43,47 48,52 43,57 17,57'};
-var MAP={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg','-':'g',' ':''};
-function digit(ch){
-  if(ch==='+')return '<svg class="seg" viewBox="0 0 46 104" aria-hidden="true"><path class="lit" d="M17 33h10v14h14v10H27v14H17V57H3V47h14z"/></svg>';
-  var on=MAP[ch]||'',o='<svg class="seg" viewBox="0 0 64 104" aria-hidden="true"><g transform="skewX(-5) translate(6 0)">';
-  for(var k in SEG)o+='<polygon class="'+(on.indexOf(k)>-1?'lit':'off')+'" points="'+SEG[k]+'"/>';
-  return o+'</g></svg>';
-}
-function show(el,s){if(el.dataset.s===s)return;el.dataset.s=s;el.innerHTML=s.split('').map(digit).join('')}
+    if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
-/* ---- opening: lyrics cut to the footage ---- */
-part(function(){
-  var cards=$('cards').children, bg=document.querySelector('.bg'), count=$('count'), hold=$('hold'), v, now=-1, on=true, seen=true, t0=0, paused=0;
-  /* shots change every 2 s in the clip, so every lyric lands on a cut */
-  var CUE=[0,4,6,8], LEN=12;
-  each(cards,function(c,i){
-    var w=c.querySelectorAll('.w'),n=0,t=i?.12:1.25,dur=i?(i===3?1.5:1.25):1.5;
-    each(w,function(x){n+=x.dataset.t.trim().length});
-    each(w,function(x){var d=dur*x.dataset.t.trim().length/n;x.style.setProperty('--s',t.toFixed(2)+'s');x.style.setProperty('--d',d.toFixed(2)+'s');t+=d});
-  });
-  function card(i){if(i===now)return;now=i;each(cards,function(c,k){c.className='card'+(k===i?' on sing':'')});count.className='count';if(!i){void count.offsetWidth;count.className='count go'}}
-  if(RM)return;
-  function clock(){return v&&!v.paused&&v.readyState>2?v.currentTime:((performance.now()-t0)/1000)%LEN}
-  function tick(){
-    if(on&&seen&&!document.hidden){var t=clock()%LEN,i=0;for(var k=0;k<CUE.length;k++)if(t>=CUE[k]-.02)i=k;card(i)}
-    requestAnimationFrame(tick);
+    /* ---------- Smooth scroll (off under reduced motion) ---------- */
+    safe('lenis', function () {
+      if (reduce || typeof window.Lenis !== 'function') return;
+      lenis = new window.Lenis({ duration: 1.15, smoothWheel: true, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+      if (hasGsap) {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+    });
+
+    /* ---------- In-page links ---------- */
+    safe('anchors', function () {
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var id = a.getAttribute('href');
+        if (!id || id.length < 2) return;
+        var el = document.getElementById(id.slice(1));
+        if (!el) return;
+        e.preventDefault();
+        if (lenis) lenis.scrollTo(el, { offset: 0 });
+        else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (a.classList.contains('skip')) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+      });
+    });
+
+    /* ---------- Nav: hairline + active section ---------- */
+    safe('nav', function () {
+      var nav = $('.nav');
+      var onScroll = function () { nav.classList.toggle('scrolled', (window.scrollY || 0) > 8); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      if (!('IntersectionObserver' in window)) return;
+      var links = $$('.nav-links a');
+      var byId = {};
+      links.forEach(function (l) { byId[l.getAttribute('href').slice(1)] = l; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          links.forEach(function (l) { l.removeAttribute('aria-current'); });
+          var l = byId[en.target.id];
+          if (l) l.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -54% 0px' });
+      Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    });
+
+    /* ---------- Manila clock ---------- */
+    safe('clock', function () {
+      var el = $('[data-clock]');
+      if (!el || !window.Intl) return;
+      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit' });
+      var tick = function () { el.textContent = fmt.format(new Date()) + ' · GMT+8'; };
+      tick();
+      setInterval(tick, 30000);
+    });
+
+    /* ---------- Video manager: max 3 playing, pause off-screen ---------- */
+    var Player = null;
+    safe('player', function () {
+      var ratios = new Map();
+      var managed = new Set();
+      var hover = null;
+      var queued = false;
+      var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { ratios.set(en.target, en.isIntersecting ? en.intersectionRatio : 0); });
+        schedule();
+      }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }) : null;
+      function play(v) {
+        if (!v.paused) return;
+        v.muted = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      function pause(v) { if (!v.paused) v.pause(); }
+      function apply() {
+        queued = false;
+        var want = new Set();
+        if (!lbOpen && !document.hidden) {
+          var cap = hover ? 2 : 3;
+          Array.from(ratios.entries())
+            .filter(function (e) { return e[1] >= 0.4; })
+            .sort(function (a, b) { return b[1] - a[1]; })
+            .slice(0, cap)
+            .forEach(function (e) { want.add(e[0]); });
+          if (hover) want.add(hover);
+        }
+        managed.forEach(function (v) { if (want.has(v)) play(v); else pause(v); });
+      }
+      function schedule() { if (!queued) { queued = true; requestAnimationFrame(apply); } }
+      Player = {
+        auto: function (v) { managed.add(v); ratios.set(v, 0); if (io) io.observe(v); },
+        setHover: function (v) { if (v) managed.add(v); hover = v; schedule(); },
+        isHover: function (v) { return hover === v; },
+        refresh: schedule
+      };
+      document.addEventListener('visibilitychange', schedule);
+    });
+
+    safe('autoplay', function () {
+      if (reduce || !Player) return;
+      $$('video[data-auto]').forEach(function (v) {
+        v.muted = true;
+        v.addEventListener('playing', function () { v.classList.add('on'); });
+        Player.auto(v);
+      });
+    });
+
+    /* ---------- Lightbox player with sound ---------- */
+    var hideCursor = function () {};
+    safe('lightbox', function () {
+      var dlg = document.getElementById('lb');
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      var vid = $('video', dlg);
+      var closeBtn = $('.lb-close', dlg);
+      var f = { n: $('.lb-n', dlg), t: $('.lb-title', dlg), w: $('.lb-who', dlg), d: $('.lb-desc', dlg), g: $('.lb-tag', dlg) };
+      var last = null;
+      var text = function (root, sel) { var el = root.querySelector(sel); return el ? el.textContent.trim() : ''; };
+      function open(trigger) {
+        var item = trigger.closest('[data-item]') || trigger;
+        last = trigger;
+        f.n.textContent = text(item, '.n');
+        f.t.textContent = text(item, 'h3');
+        f.w.textContent = text(item, '.who');
+        f.d.textContent = text(item, '.desc');
+        f.g.textContent = text(item, '.tag');
+        dlg.classList.toggle('is-v', trigger.getAttribute('data-shape') === 'v');
+        vid.poster = trigger.getAttribute('data-poster') || '';
+        vid.src = trigger.getAttribute('href');
+        lbOpen = true;
+        if (Player) Player.refresh();
+        hideCursor();
+        html.classList.add('lb-open');
+        if (lenis) lenis.stop();
+        dlg.showModal();
+        closeBtn.focus();
+        var p = vid.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      function cleanup() {
+        vid.pause();
+        vid.removeAttribute('src');
+        vid.load();
+        lbOpen = false;
+        html.classList.remove('lb-open');
+        if (lenis) lenis.start();
+        if (Player) Player.refresh();
+        if (last) last.focus({ preventScroll: true });
+      }
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('[data-play]');
+        if (!t) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)) return;
+        e.preventDefault();
+        open(t);
+      });
+      closeBtn.addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('lb-inner')) dlg.close(); });
+      dlg.addEventListener('close', cleanup);
+      $$('[data-play]').forEach(function (t) { t.setAttribute('aria-haspopup', 'dialog'); });
+      html.classList.add('lb-ready');
+    });
+
+    /* ---------- "Play" cursor label (desktop only) ---------- */
+    safe('cursor', function () {
+      if (!fine || reduce) return;
+      var c = $('.cursor');
+      if (!c) return;
+      html.classList.add('has-cursor');
+      var x = -200, y = -200, tx = -200, ty = -200, raf = 0, on = false;
+      function loop() {
+        x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+        c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+        raf = (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(loop) : 0;
+      }
+      window.addEventListener('pointermove', function (e) {
+        tx = e.clientX; ty = e.clientY;
+        if (!on) { x = tx; y = ty; }
+        if (!raf) raf = requestAnimationFrame(loop);
+      }, { passive: true });
+      $$('[data-play]').forEach(function (el) {
+        el.addEventListener('pointerenter', function () { on = true; c.classList.add('on'); });
+        el.addEventListener('pointerleave', function () { on = false; c.classList.remove('on'); });
+      });
+      hideCursor = function () { on = false; c.classList.remove('on'); };
+    });
+
+    /* ---------- Hover previews on horizontal work (desktop) ---------- */
+    safe('previews', function () {
+      if (!fine || reduce || !Player) return;
+      $$('.hw [data-play]').forEach(function (a) {
+        var clip = $('.hw-clip', a);
+        var v = $('video', clip);
+        if (v && v.hasAttribute('data-auto')) return;
+        a.addEventListener('pointerenter', function () {
+          if (!v) {
+            v = document.createElement('video');
+            v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+            v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.setAttribute('tabindex', '-1');
+            v.poster = a.getAttribute('data-poster');
+            v.src = a.getAttribute('href');
+            v.addEventListener('playing', function () { if (Player.isHover(v)) v.classList.add('on'); });
+            clip.appendChild(v);
+          } else if (!v.paused) { v.classList.add('on'); }
+          Player.setHover(v);
+        });
+        a.addEventListener('pointerleave', function () {
+          if (v) v.classList.remove('on');
+          Player.setHover(null);
+        });
+      });
+    });
+
+    /* ---------- AI tools: expand / collapse ---------- */
+    safe('tools', function () {
+      var list = $('.tools');
+      if (!list) return;
+      list.classList.add('is-collapsible');
+      $$('.tool', list).forEach(function (tool, i) {
+        var btn = $('.tool-toggle', tool);
+        var body = $('.tool-body', tool);
+        function set(open, animate) {
+          tool.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open && animate && hasGsap && !reduce) {
+            var inner = $('.tool-inner', body);
+            gsap.fromTo(inner.children, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.07, clearProps: 'opacity,transform' });
+            var img = $('img', body);
+            if (img) gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out', clearProps: 'clipPath' });
+          }
+          if (animate && hasGsap) ScrollTrigger.refresh();
+        }
+        set(i === 0, false);
+        btn.addEventListener('click', function () { set(!tool.classList.contains('open'), true); });
+      });
+    });
+
+    /* ---------- Strip progress + arrows (native scroll mode) ---------- */
+    var setProgress = function () {};
+    safe('strip-progress', function () {
+      if (!strip || !gate) return;
+      var countEl = $('[data-count]', strip);
+      var bar = $('.strip-bar i', strip);
+      var lastN = -1;
+      setProgress = function (p) {
+        p = Math.max(0, Math.min(1, p || 0));
+        bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        var n = Math.min(5, Math.round(p * 5));
+        if (n !== lastN) { lastN = n; countEl.textContent = (n + 1 < 10 ? '0' : '') + (n + 1); }
+      };
+      gate.addEventListener('scroll', function () {
+        if (strip.classList.contains('is-pinned')) return;
+        var max = gate.scrollWidth - gate.clientWidth;
+        setProgress(max > 0 ? gate.scrollLeft / max : 0);
+      }, { passive: true });
+      var navBox = $('.strip-nav', strip);
+      navBox.hidden = false;
+      $$('button', navBox).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var card = $('.reel', track);
+          var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 300;
+          gate.scrollBy({ left: step * Number(b.getAttribute('data-dir')), behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+    });
+
+    /* ---------- GSAP: pinned film strip + scroll reveals ---------- */
+    safe('motion', function () {
+      if (!hasGsap || reduce) return;
+      var mm = gsap.matchMedia();
+
+      // 1. Signature: the strip slides sideways while pinned, with per-card parallax.
+      mm.add('(min-width: 960px)', function () {
+        if (!strip || !gate || !track) return;
+        strip.classList.add('is-pinned');
+        gate.scrollLeft = 0;
+        var cards = gsap.utils.toArray('.reel', track);
+        var travel = function () { return Math.max(0, track.offsetWidth - gate.clientWidth); };
+        var amps = [24, -16, 30, -10, 20, -22];
+        var tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: strip,
+            start: function () { return 'top ' + (document.querySelector('.nav').offsetHeight || 0); },
+            end: function () { return '+=' + Math.max(travel() * 1.25, window.innerHeight * 0.5); },
+            pin: true,
+            scrub: 0.8,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: function (self) { setProgress(self.progress); }
+          }
+        });
+        tl.fromTo(track, { x: 0 }, { x: function () { return -travel(); } }, 0);
+        cards.forEach(function (card, i) {
+          var a = amps[i % amps.length];
+          tl.fromTo(card, { y: a }, { y: -a }, 0);
+          var m = $('.reel-media', card);
+          if (m) tl.fromTo(m, { xPercent: 5, scale: 1.12 }, { xPercent: -5, scale: 1.12 }, 0);
+        });
+        return function () { strip.classList.remove('is-pinned'); setProgress(0); };
+      });
+
+      // 2. Section heads.
+      $$('.sec-head').forEach(function (h) {
+        gsap.from(h.children, { y: 26, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+      });
+
+      // 3. Figures: rule draws, numerals rise from a mask.
+      var row = $('.figs-row');
+      if (row) {
+        var figTl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } });
+        figTl.from($$('.fig b span', row), { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: 0.08 }, 0)
+             .from($$('.fig .lab, .fig p', row), { opacity: 0, y: 10, duration: 1, ease: 'expo.out', stagger: 0.04 }, 0.2);
+      }
+
+      // 4. Horizontal work: poster clip-path reveal.
+      $$('.hw').forEach(function (hw) {
+        var clip = $('.hw-clip', hw), img = $('img', clip), cap = $('.hw-cap', hw);
+        var t = gsap.timeline({ scrollTrigger: { trigger: hw, start: 'top 86%', once: true } });
+        t.fromTo(clip, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
+         .fromTo(img, { scale: 1.22 }, { scale: 1, duration: 1.9, ease: 'expo.out', clearProps: 'transform' }, 0.1)
+         .from(cap, { y: 22, opacity: 0, duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.45);
+      });
+
+      // 5. Lists, spreads, mosaic, skills.
+      var groups = '.tool, .page, .also, .mosaic > *, .skill-col, .how > div';
+      gsap.set(groups, { opacity: 0, y: 34 });
+      ScrollTrigger.batch(groups, {
+        start: 'top 92%',
+        once: true,
+        onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 1.15, ease: 'expo.out', stagger: 0.08, overwrite: true, clearProps: 'transform,opacity' }); }
+      });
+
+      // 6. Closing headline.
+      var ct = $('.contact-title');
+      if (ct) {
+        gsap.from($$('.wi', ct), { yPercent: 130, duration: 1.3, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: ct, start: 'top 86%', once: true } });
+        gsap.from('.contact-mail, .contact-foot, .contact-loc', { y: 24, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.contact-mail', start: 'top 92%', once: true } });
+      }
+
+      var refresh = function () { ScrollTrigger.refresh(); };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+      window.addEventListener('load', refresh);
+    });
+  } catch (err) {
+    if (window.console) console.warn('Portfolio script error', err);
   }
-  t0=performance.now();
-  if(!LITE){
-    v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';
-    v.style.opacity=0;v.src=M+(SMALL.matches?'videoke-bg-m.mp4':'videoke-bg.mp4');
-    v.addEventListener('playing',function(){if(v.style.opacity!=='1'){v.style.opacity=1;now=-1}});
-    bg.appendChild(v);var p=v.play();if(p)p.catch(function(){});
-  }
-  function sync(){if(!v)return;if(on&&seen&&!document.hidden){var p=v.play();if(p)p.catch(function(){})}else v.pause()}
-  hold.hidden=false;
-  hold.onclick=function(){on=!on;hold.textContent=on?'Pause':'Play';cardsEl.style.setProperty('--r',on?'running':'paused');sync()};
-  var cardsEl=$('cards');
-  new IntersectionObserver(function(e){seen=e[0].isIntersecting;sync()},{threshold:.05}).observe(bg);
-  document.addEventListener('visibilitychange',sync);
-  requestAnimationFrame(tick);
-});
-
-/* ---- lyric headings sing once when they come into view ---- */
-part(function(){
-  each(document.querySelectorAll('.lyric'),function(h){
-    var t=.25;each(h.querySelectorAll('.w'),function(x){var d=Math.max(.16,x.dataset.t.trim().length*.075);x.style.setProperty('--s',t.toFixed(2)+'s');x.style.setProperty('--d',d.toFixed(2)+'s');t+=d});
-    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){h.classList.add('sing');o.disconnect()}},{threshold:.45}).observe(h);
-  });
-});
-
-/* ---- player ---- */
-var songs=[].slice.call(document.querySelectorAll('.song')), lb=$('lb'), cur=null, back=null, shots=[].slice.call(document.querySelectorAll('a.shot'));
-var media=songs.map(function(li){var a=li.querySelector('a');return{id:li.id,el:a,src:a.getAttribute('href'),vid:true,o:li.dataset.o,poster:M+li.dataset.k+'.jpg',t:li.querySelector('.ti').dataset.t,m:li.querySelector('.ar').textContent+(li.querySelector('.hw').textContent==='My channel'?'':'. ')+li.querySelector('.hw').textContent.replace('My channel','')}})
-  .concat(shots.map(function(a){var f=a.closest('[id]'),id=/^\d{3}$/.test(f.id)?f.id:((a.closest('.app')||document).querySelector('.item')||{}).id||'';return{id:id,el:a,src:a.getAttribute('href'),vid:false,t:a.dataset.cap,m:''}}));
-function play(i){
-  var x=media[i],s=$('lbs'),t=$('lbT'),b=$('lbb');cur=i;s.textContent='';t.textContent=x.t;t.dataset.t=x.t;t.style.setProperty('--p',0);b.classList.remove('run');$('lbM').textContent=x.m;show($('lbD'),x.id||'---');show($('disp'),x.id||'---');
-  var e;
-  if(x.vid){
-    e=document.createElement('video');e.controls=true;e.playsInline=true;e.poster=x.poster;e.src=x.src;if(x.o==='h')e.className='hz';e.width=x.o==='h'?960:540;e.height=x.o==='h'?540:960;
-    e.addEventListener('timeupdate',function(){if(e.duration){b.classList.add('run');t.style.setProperty('--p',(e.currentTime/e.duration).toFixed(4))}});
-  }else{e=new Image();e.src=x.src;e.alt=x.el.querySelector('img').alt}
-  s.appendChild(e);
-  if(!lb.open){back=document.activeElement;lb.showModal();$('lbX').focus({focusVisible:false});document.documentElement.style.overflow='hidden'}
-  if(x.vid){var p=e.play();if(p)p.catch(function(){})}
-  stage.hold(true);
-}
-function step(n){var v=media[cur].vid,j=cur;do{j=(j+n+media.length)%media.length}while(media[j].vid!==v);play(j)}
-var stage={hold:function(){}};
-part(function(){
-  $('lbX').onclick=function(){lb.close()};$('lbP').onclick=function(){step(-1)};$('lbN').onclick=function(){step(1)};
-  lb.addEventListener('close',function(){$('lbs').textContent='';document.documentElement.style.overflow='';stage.hold(false);if(back&&back.focus)back.focus({preventScroll:true});spy()});
-  lb.addEventListener('click',function(e){if(e.target===$('lbs'))lb.close()});
-  lb.addEventListener('keydown',function(e){if(e.target.tagName==='VIDEO')return;var v=lb.querySelector('video');if(e.key===' '&&v&&e.target===$('lbX')){e.preventDefault();if(v.paused)v.play();else v.pause();return}if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-  media.forEach(function(x,i){x.el.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();play(i)})});
-});
-
-/* ---- the TV beside the list ---- */
-part(function(){
-  var box=$('stage'),pic=box.querySelector('.pic'),img=$('sImg'),now=-1,v,vis=false,held=false,auto=!SMALL.matches&&!RM,lap=0,dwell,SHOW=9;
-  box.hidden=false;
-  function set(i){
-    if(i===now)return;now=i;clearTimeout(dwell);
-    var li=songs[i],k=li.dataset.k;
-    songs.forEach(function(s,n){s.classList.toggle('on',n===i);s.querySelector('.ti').style.setProperty('--p',0)});
-    box.dataset.o=li.dataset.o;img.src=M+k+'.jpg';$('sNum').textContent=li.id;$('sDs').textContent=li.querySelector('.ds').textContent;
-    $('sPlay').setAttribute('aria-label','Play '+li.querySelector('.ti').dataset.t+' with sound');
-    if(v){v.pause();v.removeAttribute('src');v.load();v.remove();v=null}
-    if(!RM&&!LITE)dwell=setTimeout(function(){roll(k)},SMALL.matches?700:180);
-  }
-  function roll(k){
-    if(!vis||held)return;
-    v=document.createElement('video');var me=v;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';
-    v.addEventListener('playing',function(){me.className='live'});
-    v.addEventListener('timeupdate',function(){if(me!==v)return;var d=Math.min(SHOW,me.duration||SHOW),p=auto?me.currentTime/d:me.currentTime/(me.duration||1);songs[now].querySelector('.ti').style.setProperty('--p',Math.min(1,p).toFixed(3));if(auto&&me.currentTime>=d-.15){if(now===songs.length-1)auto=false;else set(now+1)}});
-    v.src=M+k+'.mp4';pic.appendChild(v);var p=v.play();if(p)p.catch(function(){});
-  }
-  function sync(){if(vis&&!held&&!document.hidden){if(v){var p=v.play();if(p)p.catch(function(){})}else if(!RM&&!LITE&&now>-1)roll(songs[now].dataset.k)}else if(v)v.pause()}
-  stage.hold=function(h){held=h;sync()};
-  set(0);
-  songs.forEach(function(li,i){
-    li.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!SMALL.matches){auto=false;set(i)}});
-    li.querySelector('a').addEventListener('focus',function(){if(!SMALL.matches){auto=false;set(i)}});
-  });
-  $('sPlay').onclick=function(){play(now)};
-  pic.style.cursor='pointer';pic.addEventListener('click',function(){play(now)});
-  new IntersectionObserver(function(e){vis=e[0].isIntersecting;sync()},{threshold:.35}).observe(box);
-  document.addEventListener('visibilitychange',sync);
-  var q=false;
-  addEventListener('scroll',function(){if(q||!SMALL.matches)return;q=true;requestAnimationFrame(function(){q=false;
-    var b=box.getBoundingClientRect();if(b.top>90||b.bottom<0)return;var line=b.bottom+Math.min(90,(innerHeight-b.bottom)*.3),hit=0;
-    songs.forEach(function(s,n){if(s.getBoundingClientRect().top<=line)hit=n});set(hit)})},{passive:true});
-});
-
-/* ---- score: flickers like the machine is thinking, then lands ---- */
-part(function(){
-  each(document.querySelectorAll('.led'),function(p){
-    var s=p.dataset.v,box=document.createElement('span'),sr=document.createElement('span');
-    box.style.cssText='display:flex;height:100%';box.setAttribute('aria-hidden','true');sr.className='vh';sr.textContent=s;p.textContent='';p.appendChild(sr);p.appendChild(box);
-    if(RM){show(box,s);return}
-    show(box,s.replace(/\d/g,' ').replace('+',' '));
-    new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();var n=0,iv=setInterval(function(){n++;if(n>17){clearInterval(iv);show(box,s);return}show(box,s.split('').map(function(c,i){return c==='+'?' ':n>8+i*4?c:String(Math.floor(Math.random()*10))}).join(''))},62)},{threshold:.5}).observe(p);
-  });
-});
-
-/* ---- the keypad: every piece has a number ---- */
-var typed='',idle='000',tmr,ac,HINT='Every piece has a number. Try 104'+(matchMedia('(hover:hover)').matches?', or use your keyboard.':'.');
-function beep(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.018,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.08)}catch(e){}}
-function spy(){if(!typed&&!lb.open)show($('disp'),idle)}
-function go(code,quiet){
-  var el=$(code);
-  if(!el||!/^\d{3}$/.test(code)){$('msg').textContent='There’s no '+code+'. Video is 101 to 111, AI tools 201 to 206, web 301 to 303, design 401 to 408.';$('faceT').textContent='No '+code+' here';$('faceT').className='err';show($('disp'),'---');return false}
-  $('faceT').textContent='Type a number';$('faceT').className='';$('msg').textContent=HINT;
-  var i=-1;media.forEach(function(x,n){if(i<0&&x.id===code)i=n});
-  if(i>-1){if(!lb.open&&!quiet)el.scrollIntoView({block:'center'});open(false);play(i)}
-  else{if(lb.open)lb.close();open(false);el.scrollIntoView({behavior:RM?'auto':'smooth',block:/00$|999/.test(code)?'start':'center'});if(el.classList.contains('item')){el.classList.remove('hit-me');void el.offsetWidth;el.classList.add('hit-me')}}
-  return true;
-}
-function open(o){$('remote').classList.toggle('open',o);$('face').setAttribute('aria-expanded',o)}
-function key(d){
-  clearTimeout(tmr);if(typed.length>2)typed='';typed+=d;beep(620+d*70);
-  var s=(typed+'---').slice(0,3);show($('disp'),s);if(lb.open)show($('lbD'),s);
-  if(typed.length===3)tmr=setTimeout(function(){var c=typed;typed='';if(!go(c))tmr=setTimeout(function(){$('faceT').textContent='Type a number';$('faceT').className='';spy()},2600);},420);
-  else tmr=setTimeout(function(){typed='';spy();if(lb.open)show($('lbD'),media[cur].id||'---')},3500);
-}
-part(function(){
-  show($('disp'),'000');$('msg').textContent=HINT;
-  $('face').onclick=function(){open(!$('remote').classList.contains('open'))};
-  $('keys').onclick=function(e){var b=e.target.closest('button');if(!b)return;
-    if(b.dataset.a==='clear'){typed='';clearTimeout(tmr);beep(300);spy();return}
-    if(b.dataset.a==='shuffle'){beep(980);var n;do{n=Math.floor(Math.random()*songs.length)}while(n===cur);go(songs[n].id);return}
-    key(+b.textContent)};
-  addEventListener('keydown',function(e){
-    if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-    if(/^\d$/.test(e.key)){e.preventDefault();key(+e.key);var b=$('keys').children[e.key==='0'?10:e.key-1];b.classList.add('hit');setTimeout(function(){b.classList.remove('hit')},120)}
-    else if(e.key==='Escape'&&!lb.open)open(false);
-  },true);
-  document.addEventListener('pointerdown',function(e){if(!e.target.closest('.remote'))open(false)});
-  each(document.querySelectorAll('.dir a'),function(a){a.addEventListener('click',function(){open(false)})});
-  var secs=[].slice.call(document.querySelectorAll('[data-sec]')),q=false;
-  function where(){q=false;var id='000';secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.5)id=s.dataset.sec});$('remote').classList.toggle('slim',id!=='000');if(id!==idle){idle=id;spy()}}
-  addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(where)}},{passive:true});where();
-  /* a link ending in #104 opens that piece */
-  function hash(){var h=location.hash.slice(1);if(/^\d{3}$/.test(h)&&media.some(function(x){return x.id===h}))go(h)}
-  addEventListener('hashchange',hash);if(location.hash)setTimeout(hash,300);
-});
 })();
 </script>
 </body>
